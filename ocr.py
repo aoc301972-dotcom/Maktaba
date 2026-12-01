@@ -107,7 +107,8 @@ def tesseract_ocr(img, dpi=300, lang="ara", psm=3):
     pytesseract.pytesseract.tesseract_cmd = exe
     cfg = f"--oem 1 --psm {psm} -c preserve_interword_spaces=1"
     if td:
-        cfg += f' --tessdata-dir "{td}"'
+        # لا نمرر المسار في الأوامر: pytesseract على ويندوز يُبقي علامات التنصيص داخل المسار
+        os.environ["TESSDATA_PREFIX"] = td
     env_backup = os.environ.get("OMP_THREAD_LIMIT")
     os.environ["OMP_THREAD_LIMIT"] = "1"
     try:

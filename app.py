@@ -469,7 +469,9 @@ def selftest(out_path):
         import pytesseract
         exe, td = O.tesseract_paths()
         pytesseract.pytesseract.tesseract_cmd = exe
-        cfg = f'--tessdata-dir "{td}"' if td else ""
+        cfg = ""
+        if td:
+            os.environ["TESSDATA_PREFIX"] = td
         langs = pytesseract.get_languages(config=cfg)
         return f"langs={langs} text={pytesseract.image_to_string(img, lang='eng', config=cfg).strip()!r}"
     ok("tesseract run", tess)
