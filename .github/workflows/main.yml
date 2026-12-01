@@ -1,0 +1,53 @@
+name: Build Maktaba
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Install Tesseract OCR + Arabic models
+        shell: pwsh
+        run: |
+          choco install tesseract -y --no-progress
+          if (!(Test-Path "C:\Program Files\Tesseract-OCR\tesseract.exe")) {
+            Invoke-WebRequest "https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-5.4.0.20240606.exe" -OutFile tess.exe
+            Start-Process .\tess.exe -ArgumentList "/S" -Wait
+          }
+          New-Item -ItemType Directory -Force tessbin | Out-Null
+          Copy-Item "C:\Program Files\Tesseract-OCR\*" tessbin -Recurse -Force
+          Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_best/raw/main/ara.traineddata" -OutFile tessbin\tessdata\ara.traineddata
+          Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata" -OutFile tessbin\tessdata\eng.traineddata
+          Get-ChildItem tessbin\tessdata
+      - name: Build exe
+        run: >
+          pyinstaller --noconfirm --clean --windowed --name Maktaba
+          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "tessbin;tesseract"
+          --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import clr
+          --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-data docx --collect-data reportlab
+          --hidden-import arabic --hidden-import pdftext --hidden-import structure --hidden-import ocr
+          --hidden-import db --hidden-import jobs --hidden-import search --hidden-import exporter
+          app.py
+      - name: Self-test
+        shell: pwsh
+        run: |
+          Start-Process -FilePath "dist\Maktaba\Maktaba.exe" -ArgumentList "--selftest", "$PWD\selftest.txt" -Wait
+          Get-Content selftest.txt
+          if (Select-String -Path selftest.txt -Pattern "^FAIL") { Write-Error "Self-test failed"; exit 1 }
+      - name: Build installer
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maktaba_Setup
+          path: Output/Maktaba_Setup.exe
