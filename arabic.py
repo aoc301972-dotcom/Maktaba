@@ -292,6 +292,44 @@ def root(word):
     return w
 
 
+_MULTI = ("وبال", "وكال", "فبال", "فكال", "ولل", "فلل", "وال", "فال", "بال", "كال", "لل", "ال")
+_SINGLE = ("و", "ف", "ب", "ك", "ل")
+
+
+def _clean(word):
+    return re.sub(r"[^\u0621-\u064A0-9A-Za-z]", "", normalize(word))
+
+
+@lru_cache(maxsize=300000)
+def light_stem(word):
+    """حذف السوابق الواضحة فقط (ال، لل، وال، بال…) — يُستخدم لكلمات البحث."""
+    w = _clean(word)
+    for p in _MULTI:
+        if w.startswith(p) and len(w) - len(p) >= 2:
+            return w[len(p):]
+    return w
+
+
+@lru_cache(maxsize=300000)
+def stem_forms(word):
+    """صيغ الكلمة للفهرسة: دون السوابق الواضحة، ودون حرف العطف/الجر المحتمل (و ف ب ك ل)."""
+    w = _clean(word)
+    a = light_stem(w)
+    forms = [a]
+    if a == w and len(w) >= 4 and w[0] in _SINGLE:
+        b = light_stem(w[1:]) if w[1:].startswith("ال") else w[1:]
+        if b != a:
+            forms.append(b)
+    return tuple(forms)
+
+
+def stems_of(text):
+    out = []
+    for t in tokens(text):
+        out.extend(stem_forms(t))
+    return out
+
+
 def roots_of(text):
     return [root(t) for t in tokens(text) if AR_LETTER_RE.match(t[0])]
 

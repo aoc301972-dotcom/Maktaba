@@ -15,7 +15,7 @@ import time
 import traceback
 
 APP_NAME = "مكتبة الباحث"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.1.0"
 
 
 def resource_path(name):
@@ -116,7 +116,7 @@ class Api:
 
     @safe
     def pick_files(self):
-        res = self._dlg("OPEN", allow_multiple=True, file_types=("ملفات PDF (*.pdf)", "كل الملفات (*.*)"))
+        res = self._dlg("OPEN", allow_multiple=True, file_types=("كتب PDF و Word (*.pdf;*.docx)", "ملفات PDF (*.pdf)", "ملفات Word (*.docx)", "كل الملفات (*.*)"))
         paths = list(res) if isinstance(res, (list, tuple)) else ([res] if res else [])
         if paths:
             self._last_dir = os.path.dirname(paths[0])
@@ -250,7 +250,7 @@ class Api:
 
     @safe
     def relink_file(self, file_id):
-        res = self._dlg("OPEN", file_types=("ملفات PDF (*.pdf)",))
+        res = self._dlg("OPEN", file_types=("كتب PDF و Word (*.pdf;*.docx)",))
         p = _first(res)
         if p:
             self._db.x("UPDATE files SET path=? WHERE id=?", (p, file_id))
@@ -306,6 +306,8 @@ class Api:
         from jobs import PDFIUM_LOCK
         p = self._db.one("SELECT file_id, pidx FROM pages WHERE id=?", (pid,))
         f = self._db.one("SELECT path FROM files WHERE id=?", (p["file_id"],))
+        if f["path"].lower().endswith(".docx"):
+            return {"__error": "هذه الصفحة من ملف Word — النص المعروض هو نص الملف الأصلي نفسه"}
         if not os.path.exists(f["path"]):
             return {"__error": "الملف الأصلي غير موجود في مكانه: " + f["path"]}
         with PDFIUM_LOCK:
@@ -339,6 +341,9 @@ class Api:
 
     @safe
     def ocr_page(self, pid, engine=None):
+        p = self._db.one("SELECT method FROM pages WHERE id=?", (pid,))
+        if p and p["method"] == "docx":
+            return {"__error": "صفحات ملفات Word لا تحتاج OCR"}
         self._imp.ocr_one(pid, engine)
         return self.page_by_id(pid)
 
@@ -457,7 +462,7 @@ def selftest(out_path):
         except Exception as e:
             lines.append(f"FAIL {name}: {e!r}")
     import importlib
-    for m in ("arabic", "pdftext", "structure", "ocr", "db", "jobs", "search", "exporter", "webview", "pypdfium2", "pytesseract", "cv2", "docx", "reportlab", "PIL", "numpy"):
+    for m in ("arabic", "pdftext", "docxtext", "structure", "ocr", "db", "jobs", "search", "exporter", "webview", "pypdfium2", "pytesseract", "cv2", "docx", "reportlab", "PIL", "numpy"):
         ok("import " + m, lambda m=m: getattr(importlib.import_module(m), "__name__"))
     import ocr as O
     ok("tesseract path", lambda: O.tesseract_paths())

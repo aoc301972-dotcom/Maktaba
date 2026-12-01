@@ -273,7 +273,8 @@ let INFO = {};
 
 /* ---------------- الاستيراد ---------------- */
 $('#bImport').onclick = () => modal(`<h2>➕ استيراد كتب</h2>
-  <p class="muted" style="line-height:1.8">يمكنك استيراد ملفات PDF مفردة، أو مجلد كامل بكل ما فيه من مجلدات فرعية (مئات أو آلاف الكتب).<br>
+  <p class="muted" style="line-height:1.8">يمكنك استيراد ملفات <b>PDF</b> أو <b>Word (docx)</b> مفردة، أو مجلد كامل بكل ما فيه من مجلدات فرعية (مئات أو آلاف الكتب).<br>
+  ملفات Word أدق: نصها وهوامشها وعناوينها تُقرأ كما هي دون OCR.<br>
   الكتب متعددة الأجزاء تُجمع تلقائياً إذا كانت أسماء ملفاتها مثل: <b>«اسم الكتاب - المؤلف ج1.pdf»</b></p>
   <div class="form" style="margin:12px 0"><label>العلم (اختياري)</label><select id="iSci"><option value="">تلقائي حسب العنوان</option>${SCIENCES.map(s => `<option>${s}</option>`).join('')}</select>
   <label>المؤلف (اختياري)</label><input type="text" id="iAuth" placeholder="إن كانت كل الكتب لمؤلف واحد"><label>الموضوع (اختياري)</label><input type="text" id="iTopic"></div>
@@ -431,7 +432,11 @@ async function goPage(volume, pidx, pageObj) {
   $('#rVol').value = String(p.volume);
   $('#rPage').value = AR(p.printed || p.pidx + 1);
   $('#rPos').textContent = `(${AR(p.pidx + 1)} من ${AR(p.vol_pages)})`;
-  const m = { text: ['نصي', ''], ocr: ['OCR', 'warn'], gpu: ['OCR كرت الشاشة', 'warn'], edit: ['معدَّل يدوياً', 'acc'] }[p.method] || [p.method, ''];
+  const m = { text: ['نصي', ''], ocr: ['OCR', 'warn'], gpu: ['OCR كرت الشاشة', 'warn'], edit: ['معدَّل يدوياً', 'acc'], docx: ['Word', 'ok'] }[p.method] || [p.method, ''];
+  const isDocx = p.method === 'docx' || (R.book.files || []).every(f => /\.docx$/i.test(f.name));
+  $('#bSplit').disabled = $('#bOcr').disabled = isDocx;
+  $('#bSplit').title = isDocx ? 'ملف Word: النص المعروض هو الأصل نفسه' : 'عرض صورة الصفحة الأصلية بجانب النص';
+  if (isDocx && R.split) { R.split = false; $('#rwrap').classList.remove('split'); $('#bSplit').classList.remove('on'); }
   $('#rStatus').innerHTML = `<span class="badge ${m[1]}">${m[0]}${p.conf ? ' • ثقة ' + AR(Math.round(p.conf * 100)) + '%' : ''}</span> ${p.reviewed ? '<span class="badge ok">✓ مراجَعة</span>' : ''} ${p.needs_ocr ? `<span class="badge err">${esc(p.reason || 'تحتاج OCR')}</span>` : ''}`;
   $('#bReviewed').classList.toggle('on', !!p.reviewed);
   renderPage(); renderToc();

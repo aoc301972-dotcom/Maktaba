@@ -28,7 +28,7 @@ CREATE INDEX IF NOT EXISTS pages_book ON pages(book_id, volume, pidx);
 CREATE TABLE IF NOT EXISTS toc(
   id INTEGER PRIMARY KEY, book_id INTEGER, file_id INTEGER, volume INTEGER, pidx INTEGER, level INTEGER, kind TEXT, title TEXT, source TEXT, ord INTEGER);
 CREATE INDEX IF NOT EXISTS toc_book ON toc(book_id, volume, pidx, ord);
-CREATE VIRTUAL TABLE IF NOT EXISTS fts USING fts5(body, notes, roots, tokenize='unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE IF NOT EXISTS fts USING fts5(body, notes, roots, sbody, snotes, tokenize='unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
 """
 
@@ -41,6 +41,19 @@ class DB:
         self.con = sqlite3.connect(path, check_same_thread=False, timeout=30)
         self.con.row_factory = sqlite3.Row
         self.con.executescript(SCHEMA)
+        self.con.commit()
+        self._migrate()
+
+    def _migrate(self):
+        """إضافة فهرس الجذوع (sbody/snotes) لقواعد البيانات القديمة وإعادة فهرسة الصفحات."""
+        cols = [d[0] for d in self.con.execute("SELECT * FROM fts LIMIT 0").description]
+        if "sbody" in cols:
+            return
+        self.con.execute("DROP TABLE fts")
+        self.con.execute("CREATE VIRTUAL TABLE fts USING fts5(body, notes, roots, sbody, snotes, tokenize='unicode61 remove_diacritics 2')")
+        for p in self.con.execute("SELECT id, text, footnotes FROM pages").fetchall():
+            self.con.execute("INSERT INTO fts(rowid, body, notes, roots, sbody, snotes) VALUES(?,?,?,?,?,?)",
+                             (p[0],) + self._index_fields(p[1], json.loads(p[2] or "[]")))
         self.con.commit()
 
     # ------------------------------------------------------------ أدوات
@@ -110,10 +123,13 @@ class DB:
     # ------------------------------------------------------------ الصفحات
     @staticmethod
     def _index_fields(text, footnotes):
+        raw_notes = " ".join(f.get("text", "") for f in (footnotes or []))
         body = A.normalize((text or "").replace("## ", ""))
-        notes = A.normalize(" ".join(f.get("text", "") for f in (footnotes or [])))
-        roots = " ".join(dict.fromkeys(A.roots_of((text or "") + " " + " ".join(f.get("text", "") for f in (footnotes or [])))))
-        return body, notes, roots
+        notes = A.normalize(raw_notes)
+        roots = " ".join(dict.fromkeys(A.roots_of((text or "") + " " + raw_notes)))
+        sbody = " ".join(A.stems_of(text or ""))
+        snotes = " ".join(A.stems_of(raw_notes))
+        return body, notes, roots, sbody, snotes
 
     def store_file_pages(self, f, results, methods, confs, needs, toc_entries, bsize, running):
         """حفظ صفحات ملف كامل وفهرستها (معاملة واحدة)."""
@@ -132,8 +148,8 @@ class DB:
                     "INSERT INTO pages(book_id,file_id,volume,pidx,printed,printed_guess,text,footnotes,method,conf,needs_ocr,reason,updated) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (f["book_id"], f["id"], f["volume"], i, r.get("printed"), 1 if r.get("printed_guess") else 0, r.get("text", ""),
                      json.dumps(fn, ensure_ascii=False), methods[i], confs[i], 1 if needs[i] else 0, r.get("reason", ""), now))
-                body, notes, roots = self._index_fields(r.get("text", ""), fn)
-                c.execute("INSERT INTO fts(rowid, body, notes, roots) VALUES(?,?,?,?)", (cur.lastrowid, body, notes, roots))
+                c.execute("INSERT INTO fts(rowid, body, notes, roots, sbody, snotes) VALUES(?,?,?,?,?,?)",
+                          (cur.lastrowid,) + self._index_fields(r.get("text", ""), fn))
             for k, t in enumerate(toc_entries):
                 c.execute("INSERT INTO toc(book_id,file_id,volume,pidx,level,kind,title,source,ord) VALUES(?,?,?,?,?,?,?,?,?)",
                           (f["book_id"], f["id"], f["volume"], t["page"], t["level"], t.get("kind"), t["title"], t.get("source", "auto"), k))
@@ -166,9 +182,9 @@ class DB:
             if text is not None or footnotes is not None:
                 p2 = dict(self.con.execute("SELECT * FROM pages WHERE id=?", (pid,)).fetchone())
                 fn = json.loads(p2["footnotes"] or "[]")
-                body, notes, roots = self._index_fields(p2["text"], fn)
                 self.con.execute("DELETE FROM fts WHERE rowid=?", (pid,))
-                self.con.execute("INSERT INTO fts(rowid, body, notes, roots) VALUES(?,?,?,?)", (pid, body, notes, roots))
+                self.con.execute("INSERT INTO fts(rowid, body, notes, roots, sbody, snotes) VALUES(?,?,?,?,?,?)",
+                                 (pid,) + self._index_fields(p2["text"], fn))
                 self._sync_page_toc(p2)
             self.con.commit()
         self.refresh_book_stats(p["book_id"])

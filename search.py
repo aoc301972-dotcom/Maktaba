@@ -20,6 +20,15 @@ def build_query(text, mode="all", scope="both", exclude="", near=10):
     if not words:
         return None, []
     cols = {"body": "body", "notes": "notes", "both": "{body notes}"}[scope]
+    scols = {"body": "sbody", "notes": "snotes", "both": "{sbody snotes}"}[scope]
+
+    def flex(w, star=""):
+        """الكلمة كما هي، أو جذعها دون السوابق (و ف ب ك ل ال لل)."""
+        st = A.light_stem(w)
+        alts = [f"{cols}: {_q(w)}{star}", f"{scols}: {_q(w)}{star}"]
+        if st != w:
+            alts.append(f"{scols}: {_q(st)}{star}")
+        return "(" + " OR ".join(alts) + ")"
     if mode == "root":
         roots = [A.root(w) for w in words]
         q = " AND ".join("roots:" + _q(r) for r in roots)
@@ -28,14 +37,18 @@ def build_query(text, mode="all", scope="both", exclude="", near=10):
         if mode == "phrase":
             core = _q(" ".join(words))
         elif mode == "any":
-            core = " OR ".join(_q(w) for w in words)
+            core = None
+            q = " OR ".join(flex(w) for w in words)
         elif mode == "prefix":
-            core = " AND ".join(_q(w) + "*" for w in words)
+            core = None
+            q = " AND ".join(flex(w, "*") for w in words)
         elif mode == "near" and len(words) > 1:
             core = "NEAR(" + " ".join(_q(w) for w in words) + f", {int(near)})"
         else:
-            core = " AND ".join(_q(w) for w in words)
-        q = f"{cols}: ({core})"
+            core = None
+            q = " AND ".join(flex(w) for w in words)
+        if core is not None:
+            q = f"{cols}: ({core})"
         hl = words
     ex = [w for w in A.tokens(A.normalize(exclude or ""))]
     if ex:
@@ -72,7 +85,8 @@ def highlight_original(text, terms, mode, max_len=260):
         elif mode == "phrase":
             hit = any(t in nw_letters for t in terms) and nw_letters != ""
         else:
-            hit = any(nw_letters == t or nw_letters.startswith(t) or (len(t) > 2 and nw_letters.endswith(t)) or
+            forms = A.stem_forms(nw_letters) if nw_letters else ()
+            hit = any(nw_letters == t or any(f in (t, A.light_stem(t)) for f in forms) or (mode == "prefix" and any(f.startswith(A.light_stem(t)) for f in forms)) or nw_letters.startswith(t) or (len(t) > 2 and nw_letters.endswith(t)) or
                       (len(t) > 2 and re.fullmatch(r"(?:و|ف|ب|ك|ل|ال|وال|بال|فال|كال|لل)" + re.escape(t) + r"(?:ه|ها|هم|ات|ون|ين|ة)?", nw_letters))
                       for t in terms)
         if hit:

@@ -13,11 +13,13 @@ import tempfile
 import threading
 import time
 import traceback
+import zipfile
 
 import arabic as A
 import structure as S
 
 PDFIUM_LOCK = threading.Lock()
+SUPPORTED = (".pdf", ".docx")
 
 
 # ------------------------------------------------------------------ مساعدات الملفات
@@ -27,11 +29,11 @@ def scan_paths(paths, recursive=True):
         if os.path.isdir(p):
             for root, dirs, files in os.walk(p):
                 for f in sorted(files):
-                    if f.lower().endswith(".pdf"):
+                    if f.lower().endswith(SUPPORTED) and not f.startswith("~$"):
                         out.append(os.path.join(root, f))
                 if not recursive:
                     break
-        elif os.path.isfile(p) and p.lower().endswith(".pdf"):
+        elif os.path.isfile(p) and p.lower().endswith(SUPPORTED) and not os.path.basename(p).startswith("~$"):
             out.append(p)
     return out
 
@@ -50,6 +52,16 @@ def file_key(path):
 
 # ------------------------------------------------------------------ عامل الاستخراج (يعمل في عملية منفصلة)
 def extract_file(path, force_ocr=False):
+    if path.lower().endswith(".docx"):
+        try:
+            import docxtext
+            r = docxtext.extract(path)
+            r["docx"] = True
+            return r
+        except zipfile.BadZipFile:
+            return {"error": "ملف Word تالف أو ليس بصيغة docx"}
+        except Exception as e:
+            return {"error": "تعذر قراءة ملف Word: " + str(e), "trace": traceback.format_exc()}
     import pdftext as P
     try:
         pdf = P.open_pdf(path)
@@ -268,6 +280,23 @@ class Importer:
             self.db.refresh_book_stats(f["book_id"])
             self.state["errors"].append({"file": name, "error": res["error"]})
             self._log(f"✗ {name}: {res['error']}")
+            return
+        if res.get("docx"):
+            results = res["results"]
+            n = len(results)
+            try:
+                self.db.store_file_pages(f, results, ["docx"] * n, [None] * n, [False] * n, res["toc"], res.get("bsize"), set())
+            except Exception as e:
+                self.db.x("UPDATE files SET status='error', error=? WHERE id=?", (str(e), f["id"]))
+                self.state["errors"].append({"file": name, "error": str(e)})
+                return
+            if f["volume"] in (None, 1):
+                vol = S.detect_volume(name, res.get("first_text", ""))
+                if vol and vol != f["volume"]:
+                    for t in ("files", "pages", "toc"):
+                        self.db.x(f"UPDATE {t} SET volume=? WHERE {'id' if t == 'files' else 'file_id'}=?", (vol, f["id"]))
+            self.state["pages_done"] += n
+            self._log(f"✓ {name}: {n} صفحة (Word{'، بصفحات Word الأصلية' if res.get('paged_by_word') else '، صفحات تقريبية'})")
             return
         from pdftext import Line
         pages = res["pages"]

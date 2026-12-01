@@ -346,7 +346,7 @@ _VOL_TOKEN = r"(?:ج|جـ|الجزء|جزء|المجلد|مجلد|م|vol|v|part|
 
 
 def _strip_ext(name):
-    return re.sub(r"\.(pdf|PDF)$", "", name)
+    return re.sub(r"\.(pdf|docx)$", "", name, flags=re.I)
 
 
 def detect_volume(name, first_pages_text=""):
