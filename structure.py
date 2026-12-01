@@ -74,7 +74,7 @@ def find_running(pages):
                 cands.append(_skeleton(l.text))
     cands = [c for c in cands if len(c) >= 3]
     n = len(pages)
-    thr = max(3, n * 0.12)
+    thr = 3 if n >= 6 else max(2, n)  # ترويسات الفصول تتكرر داخل الفصل فقط
     rep = set()
     groups = []
     for c in cands:
@@ -168,26 +168,40 @@ def _add_fn_part(out, text):
         out.append({"n": None, "text": text.strip()})
 
 
-def build_paragraphs(lines, W):
-    """تجميع الأسطر في فقرات (للنص العربي: السطر الأخير في الفقرة ينتهي قبل الهامش الأيسر)."""
-    if not lines:
-        return []
+def _margins(lines):
     lefts = sorted(l.x0 for l in lines if l.n > 8)
     rights = sorted(l.x1 for l in lines if l.n > 8)
     left_margin = lefts[len(lefts) // 5] if lefts else min(l.x0 for l in lines)
     right_margin = rights[len(rights) * 4 // 5] if rights else max(l.x1 for l in lines)
+    return left_margin, right_margin
+
+
+def build_paragraphs(lines, W):
+    """
+    تجميع الأسطر في فقرات. الفاصل بين الفقرات يُقاس نسبةً إلى المسافة المعتادة بين الأسطر في الصفحة
+    (وليس إلى ارتفاع السطر؛ لأن الكتب المطبوعة تترك مسافات واسعة بين الأسطر).
+    """
+    if not lines:
+        return []
+    left_margin, right_margin = _margins(lines)
     width = max(1.0, right_margin - left_margin)
+    gaps = [lines[i].y0 - lines[i - 1].y1 for i in range(1, len(lines))]
+    pos = sorted(g for g in gaps if g > -1)
+    mg = pos[len(pos) // 2] if pos else 0.0
+    hs = sorted(l.y1 - l.y0 for l in lines)
+    lh = hs[len(hs) // 2] if hs else 10.0
+    para_gap = max(mg * 1.55, mg + lh * 0.45, 2.0)
     paras, cur = [], []
     prev = None
     for l in lines:
         new = False
         if prev is not None:
             gap = l.y0 - prev.y1
-            lh = max(prev.y1 - prev.y0, 1)
             short_prev = prev.x0 - left_margin > width * 0.12
-            indented = right_margin - l.x1 > width * 0.04
+            indented = right_margin - l.x1 > width * 0.045
             centered = abs((l.x0 + l.x1) / 2 - (left_margin + right_margin) / 2) < width * 0.08 and (l.x1 - l.x0) < width * 0.7
-            if gap > lh * 0.9 or short_prev or indented or centered:
+            prev_centered = abs((prev.x0 + prev.x1) / 2 - (left_margin + right_margin) / 2) < width * 0.08 and (prev.x1 - prev.x0) < width * 0.7
+            if gap > para_gap or short_prev or indented or centered or prev_centered:
                 new = True
         if new and cur:
             paras.append(cur)
@@ -197,6 +211,33 @@ def build_paragraphs(lines, W):
     if cur:
         paras.append(cur)
     return paras
+
+
+COMMON_SHORT = set("و في من لا ما او أو اي أي ان إن أن قد لم لن هو هي ثم بل كل عن الى إلى على مع به له ها يا ذا ذو".split())
+
+
+def plausible_heading(t, first, ocr):
+    """يرفض «العناوين» الناتجة عن الزخارف وأخطاء OCR."""
+    letters = re.sub(r"[^\u0621-\u064A]", "", A.normalize(t))
+    if len(letters) < 3:
+        return False
+    if re.search(r"(.)\1\1", letters):
+        return False
+    words = [w for w in A.tokens(t) if not w.isdigit()]
+    if not words:
+        return False
+    avg = sum(len(w) for w in words) / len(words)
+    if avg < 2.6:
+        return False
+    if ocr:
+        if first.conf is not None and first.conf < 0.72:
+            return False
+        if A.arabic_ratio(t) < 0.85:
+            return False
+        tiny = sum(1 for w in words if len(w) <= 2 and A.normalize(w) not in COMMON_SHORT)
+        if tiny / len(words) > 0.25:
+            return False
+    return True
 
 
 def analyze_pages(pages, bsize=None, running=None, fill_printed=True):
@@ -233,6 +274,7 @@ def analyze_pages(pages, bsize=None, running=None, fill_printed=True):
         is_toc_page = sum(1 for l in body if TOC_LINE.search(l.text)) > max(3, len(body) * 0.35)
         heads = []
         paras = build_paragraphs(body, W)
+        margins = _margins(body) if body else (0, W)
         text_paras = []
         k = 0
         while k < len(paras):
@@ -240,13 +282,17 @@ def analyze_pages(pages, bsize=None, running=None, fill_printed=True):
             t = " ".join(l.text for l in para).strip()
             first = para[0]
             kind, lv = heading_kind(t)
-            big = first.size >= bsize * (1.32 if p.get("ocr") else 1.15)
+            ocr = bool(p.get("ocr"))
+            big = first.size >= bsize * (1.2 if ocr else 1.15)
             short = len(t) <= 90 and len(para) <= 3
+            lm, rm = margins
+            cx = (min(l.x0 for l in para) + max(l.x1 for l in para)) / 2
+            centered = abs(cx - (lm + rm) / 2) < (rm - lm) * 0.12 and max(l.x1 for l in para) - min(l.x0 for l in para) < (rm - lm) * 0.8
             is_head = False
-            if not is_toc_page and short and not TOC_LINE.search(t):
+            if not is_toc_page and short and not TOC_LINE.search(t) and plausible_heading(t, first, ocr):
                 if kind and (len(t.split()) <= 12 or big or first.bold):
                     is_head = True
-                elif big and len(t) >= 2 and not BODY_MARK.fullmatch(t.strip()):
+                elif big and (centered or not ocr) and len(t) >= 2 and not BODY_MARK.fullmatch(t.strip()):
                     is_head = True
                     head_sizes[round(first.size)] += 1
                 elif first.bold and not p.get("ocr") and len(t.split()) <= 8 and len(para) == 1 and first.size >= bsize * 0.98:

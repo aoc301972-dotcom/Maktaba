@@ -124,7 +124,11 @@ def tesseract_ocr(img, dpi=300, lang="ara", psm=3):
         key = (d["block_num"][i], d["par_num"][i], d["line_num"][i])
         g = groups.setdefault(key, {"words": [], "x0": 1e9, "y0": 1e9, "x1": 0, "y1": 0, "conf": []})
         x, y, w, h = d["left"][i], d["top"][i], d["width"][i], d["height"][i]
-        g["words"].append((x, t))
+        try:
+            wc = float(d["conf"][i])
+        except Exception:
+            wc = -1
+        g["words"].append((x, t, wc))
         g.setdefault("hs", []).append(h)
         g["x0"] = min(g["x0"], x); g["y0"] = min(g["y0"], y); g["x1"] = max(g["x1"], x + w); g["y1"] = max(g["y1"], y + h)
         try:
@@ -137,15 +141,32 @@ def tesseract_ocr(img, dpi=300, lang="ara", psm=3):
     lines = []
     for g in groups.values():
         words = g["words"]
-        rtl = A.arabic_ratio(" ".join(w for _, w in words)) > 0.4
+        rtl = A.arabic_ratio(" ".join(w[1] for w in words)) > 0.4
         words.sort(key=lambda w: -w[0] if rtl else w[0])
-        text = fix_brackets(A.fix_forms(" ".join(w for _, w in words)))
-        hs = sorted(g.get("hs") or [g["y1"] - g["y0"]])
-        h = hs[len(hs) // 2] * s
+        # حذف الكلمات الضعيفة جداً على أطراف السطر (زخارف وبقع)
+        while words and 0 <= words[0][2] < 40:
+            words.pop(0)
+        while words and 0 <= words[-1][2] < 40:
+            words.pop()
+        if not words:
+            continue
+        wconf = [w[2] for w in words if w[2] >= 0]
+        if wconf and sum(wconf) / len(wconf) < 35 and len(" ".join(w[1] for w in words)) < 25:
+            continue
+        g["conf"] = wconf or g["conf"]
+        text = fix_brackets(A.fix_forms(" ".join(w[1] for w in words)))
         conf = (sum(g["conf"]) / len(g["conf"]) / 100.0) if g["conf"] else None
-        lines.append(Line(text, g["x0"] * s, g["x1"] * s, g["y0"] * s, g["y1"] * s, round(h * 0.72, 1), False, len(text), conf))
+        lines.append(Line(text, g["x0"] * s, g["x1"] * s, g["y0"] * s, g["y1"] * s, est_size((g["x1"] - g["x0"]) * s, text), False, len(text), conf))
     lines.sort(key=lambda l: (l.y0 + l.y1) / 2)
     return _merge_same_row(lines)
+
+
+def est_size(width_pt, text):
+    """تقدير حجم الخط من متوسط عرض الحرف (أثبت من ارتفاع الكلمات في العربية)."""
+    n = len(text.strip())
+    if n == 0:
+        return 10.0
+    return round(width_pt / n * 1.9, 1)
 
 
 def _merge_same_row(lines):
@@ -242,8 +263,7 @@ class GpuEngine:
             text = fix_brackets(A.fix_forms(re.sub(r"<[^>]+>", "", d.get("text", "")))).strip()
             if not text:
                 continue
-            h = (y1 - y0) * s
-            lines.append(Line(text, x0 * s, x1 * s, y0 * s, y1 * s, round(h * 0.72, 1), False, len(text), d.get("conf")))
+            lines.append(Line(text, x0 * s, x1 * s, y0 * s, y1 * s, est_size((x1 - x0) * s, text), False, len(text), d.get("conf")))
         lines.sort(key=lambda l: (l.y0 + l.y1) / 2)
         return _merge_same_row(lines)
 

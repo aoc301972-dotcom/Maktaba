@@ -15,7 +15,7 @@ import time
 import traceback
 
 APP_NAME = "مكتبة الباحث"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 
 def resource_path(name):
