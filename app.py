@@ -15,7 +15,7 @@ import time
 import traceback
 
 APP_NAME = "مكتبة الباحث"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.3.0"
 
 
 def resource_path(name):
@@ -92,10 +92,15 @@ class Api:
     @safe
     def get_settings(self):
         g = self._db.get_setting
+        if not g("font_v2"):  # الانتقال مرة واحدة إلى خط Noto Naskh Arabic
+            for k, v in (("reader_font", "Noto Naskh Arabic"), ("export_font", "Noto Naskh Arabic"), ("reader_size", 22), ("reader_lh", 2)):
+                self._db.set_setting(k, v)
+            self._db.set_setting("font_v2", True)
         return {"ocr_engine": g("ocr_engine", "auto"), "ocr_dpi": g("ocr_dpi", 300), "ocr_threads": g("ocr_threads", max(2, (os.cpu_count() or 4) - 2)),
                 "workers": g("workers", max(1, min(6, (os.cpu_count() or 2) // 2))), "ocr_lang": g("ocr_lang", "ara"), "deskew": g("deskew", True),
-                "use_outline": g("use_outline", True), "export_font": g("export_font", "Traditional Arabic"), "export_size": g("export_size", 16),
-                "reader_font": g("reader_font", "Traditional Arabic"), "reader_size": g("reader_size", 22)}
+                "use_outline": g("use_outline", True), "export_font": g("export_font", "Noto Naskh Arabic"), "export_size": g("export_size", 15),
+                "reader_font": g("reader_font", "Noto Naskh Arabic"), "reader_size": g("reader_size", 22),
+                "reader_theme": g("reader_theme", "light"), "reader_lh": g("reader_lh", 2)}
 
     @safe
     def set_settings(self, d):
@@ -490,6 +495,12 @@ def selftest(out_path):
     ok("pdfium", pdf)
     ok("db", lambda: __import__("db").DB(os.path.join(data_dir(), "selftest.db")).q("SELECT 1 x"))
     ok("fonts for pdf", lambda: __import__("exporter")._font_files())
+    def noto():
+        p = resource_path(os.path.join("fonts", "NotoNaskhArabic-Regular.ttf"))
+        if not os.path.isfile(p) or os.path.getsize(p) < 50000:
+            raise RuntimeError("خط Noto Naskh Arabic غير مضمّن: " + p)
+        return f"{os.path.getsize(p)} bytes"
+    ok("bundled Noto Naskh font", noto)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 

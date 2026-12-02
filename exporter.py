@@ -72,7 +72,7 @@ def export_json(db, book_id, path, opts=None):
 
 
 # ------------------------------------------------------------------ Word
-def _rtl_para(doc_or_cell, text="", style=None, size=None, bold=False, color=None, align="right", font="Traditional Arabic"):
+def _rtl_para(doc_or_cell, text="", style=None, size=None, bold=False, color=None, align="right", font="Noto Naskh Arabic"):
     from docx.shared import Pt, RGBColor
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.oxml.ns import qn
@@ -86,7 +86,7 @@ def _rtl_para(doc_or_cell, text="", style=None, size=None, bold=False, color=Non
     return p
 
 
-def _rtl_run(p, text, size=None, bold=False, color=None, font="Traditional Arabic"):
+def _rtl_run(p, text, size=None, bold=False, color=None, font="Noto Naskh Arabic"):
     from docx.shared import Pt, RGBColor
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
@@ -131,8 +131,8 @@ def export_docx(db, book_id, path, opts=None):
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
     opts = opts or {}
-    font = opts.get("font") or "Traditional Arabic"
-    fsize = float(opts.get("size") or 16)
+    font = opts.get("font") or "Noto Naskh Arabic"
+    fsize = float(opts.get("size") or 15)
     b, pages, toc, multi = book_data(db, book_id, opts.get("volumes"))
     doc = Document()
     sec = doc.sections[0]
@@ -195,8 +195,26 @@ def export_docx(db, book_id, path, opts=None):
 
 
 # ------------------------------------------------------------------ PDF
+def _has_presentation_forms(path):
+    """تصدير PDF يرسم أشكال الحروف الموصولة (FE70–FEFC)؛ نتأكد أن الخط يحتويها."""
+    try:
+        from reportlab.pdfbase.ttfonts import TTFontFile
+        cmap = TTFontFile(path).charToGlyph
+        return all(cp in cmap for cp in (0xFE8E, 0xFEDF, 0xFEE0, 0xFEFB, 0xFEB3, 0xFEEA))
+    except Exception:
+        return False
+
+
+def _bundled_dir():
+    return os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "fonts")
+
+
 def _font_files(pref=None):
     win = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    bd = _bundled_dir()
+    noto_r, noto_b = os.path.join(bd, "NotoNaskhArabic-Regular.ttf"), os.path.join(bd, "NotoNaskhArabic-Bold.ttf")
+    if os.path.isfile(noto_r) and _has_presentation_forms(noto_r):
+        return noto_r, noto_b if os.path.isfile(noto_b) and _has_presentation_forms(noto_b) else noto_r
     cands = []
     if pref:
         cands.append(pref)

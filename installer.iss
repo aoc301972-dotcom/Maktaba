@@ -2,7 +2,7 @@
 [Setup]
 AppId={{5E2C7A1B-3F4D-4B8E-9C2A-7D6E1F0A9B31}
 AppName=مكتبة الباحث
-AppVersion=1.1.0
+AppVersion=1.3.0
 AppPublisher=Maktaba
 DefaultDirName={autopf}\Maktaba
 DefaultGroupName=مكتبة الباحث
@@ -25,6 +25,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "dist\Maktaba\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+Source: "fonts\NotoNaskhArabic-Regular.ttf"; DestDir: "{autofonts}"; FontInstall: "Noto Naskh Arabic"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "fonts\NotoNaskhArabic-Bold.ttf"; DestDir: "{autofonts}"; FontInstall: "Noto Naskh Arabic Bold"; Flags: onlyifdoesntexist uninsneveruninstall
 
 [Icons]
 Name: "{group}\مكتبة الباحث"; Filename: "{app}\Maktaba.exe"
