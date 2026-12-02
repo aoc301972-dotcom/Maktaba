@@ -28,14 +28,29 @@ jobs:
           Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_best/raw/main/ara.traineddata" -OutFile tessbin\tessdata\ara.traineddata
           Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata" -OutFile tessbin\tessdata\eng.traineddata
           Get-ChildItem tessbin\tessdata
+      - name: Download Noto Naskh Arabic font
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force fonts | Out-Null
+          $base = "https://github.com/notofonts/notofonts.github.io/raw/main/fonts/NotoNaskhArabic/hinted/ttf"
+          try {
+            Invoke-WebRequest "$base/NotoNaskhArabic-Regular.ttf" -OutFile fonts\NotoNaskhArabic-Regular.ttf
+            Invoke-WebRequest "$base/NotoNaskhArabic-Bold.ttf" -OutFile fonts\NotoNaskhArabic-Bold.ttf
+          } catch {
+            Write-Host "Primary source failed, using Google Fonts repository"
+            Invoke-WebRequest "https://github.com/google/fonts/raw/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf" -OutFile fonts\NotoNaskhArabic-Regular.ttf
+            Copy-Item fonts\NotoNaskhArabic-Regular.ttf fonts\NotoNaskhArabic-Bold.ttf
+          }
+          Get-ChildItem fonts
+          if ((Get-Item fonts\NotoNaskhArabic-Regular.ttf).Length -lt 50000) { Write-Error "Font download failed"; exit 1 }
       - name: Build exe
         run: >
           pyinstaller --noconfirm --clean --windowed --name Maktaba
-          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "tessbin;tesseract"
+          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "tessbin;tesseract" --add-data "fonts;fonts"
           --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import clr
           --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-data docx --collect-data reportlab
           --hidden-import arabic --hidden-import pdftext --hidden-import structure --hidden-import ocr
-          --hidden-import db --hidden-import jobs --hidden-import search --hidden-import exporter
+          --hidden-import db --hidden-import jobs --hidden-import search --hidden-import exporter --hidden-import docxtext
           app.py
       - name: Self-test
         shell: pwsh
