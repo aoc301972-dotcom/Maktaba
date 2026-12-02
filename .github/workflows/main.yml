@@ -50,7 +50,7 @@ jobs:
           --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import clr
           --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-data docx --collect-data reportlab
           --hidden-import arabic --hidden-import pdftext --hidden-import structure --hidden-import ocr
-          --hidden-import db --hidden-import jobs --hidden-import search --hidden-import exporter --hidden-import docxtext
+          --hidden-import db --hidden-import jobs --hidden-import search --hidden-import exporter --hidden-import docxtext --hidden-import docconv
           app.py
       - name: Self-test
         shell: pwsh
