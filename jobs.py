@@ -19,7 +19,7 @@ import arabic as A
 import structure as S
 
 PDFIUM_LOCK = threading.Lock()
-SUPPORTED = (".pdf", ".docx")
+SUPPORTED = (".pdf", ".docx", ".doc")
 
 
 # ------------------------------------------------------------------ مساعدات الملفات
@@ -225,6 +225,10 @@ class Importer:
             self.state["running"] = False
             return
         self._log(f"بدء معالجة {len(files)} ملف")
+        files = self._convert_docs(files)
+        if self.cancel.is_set():
+            self.state["running"] = False
+            return
         workers = max(1, st["workers"])
         try:
             ex = cf.ProcessPoolExecutor(max_workers=workers)
@@ -242,7 +246,7 @@ class Importer:
                 if f is None:
                     return False
                 opts = json.loads(f.get("opts") or "{}")
-                fut = ex.submit(extract_file, f["path"], bool(opts.get("force_ocr")))
+                fut = ex.submit(extract_file, f.get("_src") or f["path"], bool(opts.get("force_ocr")))
                 inflight[fut] = f
                 return True
 
@@ -271,6 +275,37 @@ class Importer:
             self.state["running"] = False
             self.state["phase"] = "انتهى" if not self.cancel.is_set() else "أوقف"
             self._log("انتهت المعالجة" if not self.cancel.is_set() else "تم الإيقاف")
+
+    def _convert_docs(self, files):
+        """تحويل ملفات .doc القديمة إلى docx دفعة واحدة قبل المعالجة."""
+        docs = [f for f in files if f["path"].lower().endswith(".doc")]
+        if not docs:
+            return files
+        import docconv
+        cd = docconv.cache_dir(os.path.dirname(self.db.path))
+        self.state["phase"] = f"تحويل {len(docs)} ملف Word قديم (.doc) إلى docx"
+        self._log(self.state["phase"] + " — عبر Microsoft Word في الخلفية")
+        failed = set()
+        for i in range(0, len(docs), 25):
+            if self.cancel.is_set():
+                break
+            chunk = docs[i:i + 25]
+            pairs = [(f["path"], os.path.join(cd, f["fkey"] + ".docx")) for f in chunk]
+            self.state["current"] = f"{i + 1}–{i + len(chunk)} من {len(docs)}"
+            res = docconv.convert(pairs, log=self._log)
+            for f, (src, dst) in zip(chunk, pairs):
+                err = res.get(dst)
+                if os.path.isfile(dst) and not err:
+                    f["_src"] = dst
+                else:
+                    msg = err or "تعذر تحويل الملف"
+                    self.db.x("UPDATE files SET status='error', error=? WHERE id=?", (msg, f["id"]))
+                    self.db.refresh_book_stats(f["book_id"])
+                    self.state["errors"].append({"file": f["name"], "error": msg})
+                    self._log(f"✗ {f['name']}: {msg}")
+                    failed.add(f["id"])
+        self.state["files_done"] += len(failed)
+        return [f for f in files if f["id"] not in failed]
 
     def _process_result(self, f, res, st, ocr_pool):
         name = f["name"]

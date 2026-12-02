@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <title>مكتبة الباحث</title>
 <style>
+@font-face{font-family:"Noto Naskh Arabic";src:local("Noto Naskh Arabic"),local("NotoNaskhArabic-Regular"),url("fonts/NotoNaskhArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:local("Noto Naskh Arabic Bold"),local("NotoNaskhArabic-Bold"),url("fonts/NotoNaskhArabic-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 :root{--acc:#0f766e;--acc2:#e6f4f1;--acc3:#0b5d57;--bd:#e3e6ea;--tx:#1c2430;--mut:#6b7684;--bg:#f6f7f9;--warn:#b45309;--err:#b91c1c;--ok:#15803d;--hl:#fde68a}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);font-size:13.5px;background:var(--bg);overflow:hidden}
+html,body{margin:0;height:100%;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);font-size:14px;background:var(--bg);overflow:hidden}
 button,input,select,textarea{font-family:inherit;font-size:13.5px;color:inherit}
 #app{display:grid;grid-template-rows:54px 1fr;height:100vh}
 header{display:flex;align-items:center;gap:6px;padding:0 14px;background:#fff;border-bottom:1px solid var(--bd)}
@@ -83,18 +85,40 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .pane.img{background:#e9ecef;display:none;padding:12px;text-align:center;border-right:1px solid var(--bd)}
 .split .pane.img{display:block}
 .pane.img img{max-width:100%;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff;transform-origin:top center}
-.ptext{font-family:"Traditional Arabic","Amiri","Segoe UI",serif;font-size:22px;line-height:2;max-width:900px;margin:0 auto;text-align:justify}
-.ptext p{margin:0 0 .5em}
-.ptext h3{font-size:1.12em;color:var(--acc3);text-align:center;margin:.6em 0 .4em}
+#ptextPane{background:var(--rbg,#fff);color:var(--rtx,#1f2328);transition:background .2s}
+#ptextPane.th-sepia{--rbg:#f7f0e1;--rtx:#3a2f1f;--rmut:#8a7a62;--rline:#e3d6bb;--rhd:#2b2114}
+#ptextPane.th-dark{--rbg:#1c1e22;--rtx:#d7d9dc;--rmut:#8b9097;--rline:#34373d;--rhd:#eef0f2}
+#ptextPane.th-light{--rbg:#ffffff;--rtx:#1f2328;--rmut:#6b7280;--rline:#e5e7eb;--rhd:#111418}
+.ptext{font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI",serif;font-size:22px;line-height:2;max-width:820px;margin:0 auto;text-align:justify;color:var(--rtx)}
+.ptext p{margin:0 0 .75em}
+.ptext h3{color:var(--rhd);font-weight:700;margin:1.1em 0 .55em;line-height:1.6}
+.ptext h3.l1{font-size:1.32em;text-align:center}
+.ptext h3.l2{font-size:1.2em;text-align:center}
+.ptext h3.l3{font-size:1.1em;text-align:center}
+.ptext h3.l4{font-size:1.04em;text-align:right;border-right:3px solid var(--rline);padding-right:10px}
+.ptext h3.l5{font-size:1em;text-align:right;border-right:3px solid var(--rline);padding-right:10px}
+.ptext .num{font-size:.95em}
+.crumb{color:var(--rmut)!important}
+.fns{border-top-color:var(--rline)!important;color:var(--rtx)!important;opacity:.92}
+#ptextPane.th-dark .fns .fn b{color:#f0b35a}
+#ptextPane.th-dark .btn{background:#2a2d33;color:#dfe2e6;border-color:#3d4148}
+#ptextPane.th-dark .btn:hover{color:#7dd3c8;border-color:#7dd3c8}
+#ptextPane.th-dark .badge.acc{background:#21413d;color:#9fe3d8}
+#ptextPane.th-sepia .btn{background:#fbf6ea;border-color:#e3d6bb}
+#rset{position:absolute;top:8px;left:12px;background:#fff;border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:14px;z-index:20;width:300px;display:none;color:var(--tx)}
+#rset.show{display:block}
+#rset .row{margin:8px 0}
+.thbtn{flex:1;border:2px solid var(--bd);border-radius:9px;padding:10px 4px;cursor:pointer;text-align:center;font-weight:600}
+.thbtn.on{border-color:var(--acc)}
 .ptext .fnref{color:#b45309;font-weight:700;cursor:pointer;font-size:.72em;vertical-align:super;text-decoration:none}
 .ptext mark,.res mark{background:var(--hl);border-radius:3px;padding:0 1px}
-.fns{max-width:900px;margin:18px auto 0;border-top:1px solid #c9ced6;padding-top:10px;font-family:"Traditional Arabic","Segoe UI",serif;font-size:17px;line-height:1.8;color:#333}
+.fns{max-width:820px;margin:18px auto 0;border-top:1px solid #c9ced6;padding-top:10px;font-family:"Noto Naskh Arabic","Segoe UI",serif;font-size:17px;line-height:1.8;color:#333}
 .fns .fn{padding:2px 6px;border-radius:6px}
 .fns .fn.flash{background:#fef3c7}
 .fns .fn b{color:#b45309}
 .crumb{max-width:900px;margin:0 auto 10px;color:var(--mut);font-size:12.5px}
 .cite{max-width:900px;margin:0 auto 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.editor textarea{width:100%;font-family:"Traditional Arabic","Segoe UI",serif;font-size:19px;line-height:1.9;min-height:46vh;resize:vertical}
+.editor textarea{width:100%;font-family:"Noto Naskh Arabic","Segoe UI",serif;font-size:18px;line-height:1.9;min-height:46vh;resize:vertical}
 .editor .fnta{min-height:16vh;font-size:16px}
 .pgnum{width:70px;text-align:center}
 .status-pill{font-size:12px}
@@ -109,7 +133,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .res:hover{border-color:var(--acc)}
 .res .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .res .h b{font-size:14.5px}
-.res .s{font-family:"Traditional Arabic","Segoe UI",serif;font-size:19px;line-height:1.85;margin-top:6px}
+.res .s{font-family:"Noto Naskh Arabic","Segoe UI",serif;font-size:17px;line-height:1.95;margin-top:6px}
 .res .p{font-size:12px;color:var(--mut);margin-top:4px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
@@ -188,8 +212,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <button class="btn sm" id="bOcr" title="إعادة التعرف الضوئي لهذه الصفحة">🔠 OCR</button>
       <button class="btn sm" id="bFind" title="بحث داخل هذا الكتاب">🔍</button>
       <button class="btn sm" id="bExport" title="تصدير الكتاب">📤 تصدير</button>
+      <button class="btn sm" id="bRset" title="إعدادات القراءة: الخط والحجم والألوان"><b>Aa</b></button>
     </div>
-    <div class="rwrap" id="rwrap">
+    <div class="rwrap" id="rwrap" style="position:relative">
+    <div id="rset"><b>إعدادات القراءة</b>
+      <div class="row"><label style="min-width:70px">الحجم</label><button class="btn sm" data-rs="size" data-d="-2">أ −</button><span id="rsSize" style="min-width:34px;text-align:center"></span><button class="btn sm" data-rs="size" data-d="2">أ +</button></div>
+      <div class="row"><label style="min-width:70px">التباعد</label><button class="btn sm" data-rs="lh" data-d="-0.15">أضيق</button><span id="rsLh" style="min-width:34px;text-align:center"></span><button class="btn sm" data-rs="lh" data-d="0.15">أوسع</button></div>
+      <div class="row"><label style="min-width:70px">الخط</label><select id="rsFont" style="flex:1"></select></div>
+      <div class="row"><span class="thbtn" data-th="light" style="background:#fff;color:#1f2328">فاتح</span><span class="thbtn" data-th="sepia" style="background:#f7f0e1;color:#3a2f1f">ورقي</span><span class="thbtn" data-th="dark" style="background:#1c1e22;color:#d7d9dc">ليلي</span></div>
+    </div>
       <div class="pane" id="ptextPane"><div class="empty"><div class="big">📖</div>افتح كتاباً من المكتبة لقراءته ومراجعته</div></div>
       <div class="pane img" id="pimgPane"><div class="row" style="justify-content:center;margin:0 0 8px"><button class="btn sm" id="zOut">－</button><button class="btn sm" id="zIn">＋</button></div><img id="pimg" alt=""></div>
     </div>
@@ -273,7 +304,7 @@ let INFO = {};
 
 /* ---------------- الاستيراد ---------------- */
 $('#bImport').onclick = () => modal(`<h2>➕ استيراد كتب</h2>
-  <p class="muted" style="line-height:1.8">يمكنك استيراد ملفات <b>PDF</b> أو <b>Word (docx)</b> مفردة، أو مجلد كامل بكل ما فيه من مجلدات فرعية (مئات أو آلاف الكتب).<br>
+  <p class="muted" style="line-height:1.8">يمكنك استيراد ملفات <b>PDF</b> أو <b>Word (docx / doc)</b> مفردة، أو مجلد كامل بكل ما فيه من مجلدات فرعية (مئات أو آلاف الكتب).<br>
   ملفات Word أدق: نصها وهوامشها وعناوينها تُقرأ كما هي دون OCR.<br>
   الكتب متعددة الأجزاء تُجمع تلقائياً إذا كانت أسماء ملفاتها مثل: <b>«اسم الكتاب - المؤلف ج1.pdf»</b></p>
   <div class="form" style="margin:12px 0"><label>العلم (اختياري)</label><select id="iSci"><option value="">تلقائي حسب العنوان</option>${SCIENCES.map(s => `<option>${s}</option>`).join('')}</select>
@@ -433,7 +464,7 @@ async function goPage(volume, pidx, pageObj) {
   $('#rPage').value = AR(p.printed || p.pidx + 1);
   $('#rPos').textContent = `(${AR(p.pidx + 1)} من ${AR(p.vol_pages)})`;
   const m = { text: ['نصي', ''], ocr: ['OCR', 'warn'], gpu: ['OCR كرت الشاشة', 'warn'], edit: ['معدَّل يدوياً', 'acc'], docx: ['Word', 'ok'] }[p.method] || [p.method, ''];
-  const isDocx = p.method === 'docx' || (R.book.files || []).every(f => /\.docx$/i.test(f.name));
+  const isDocx = p.method === 'docx' || (R.book.files || []).every(f => /\.docx?$/i.test(f.name));
   $('#bSplit').disabled = $('#bOcr').disabled = isDocx;
   $('#bSplit').title = isDocx ? 'ملف Word: النص المعروض هو الأصل نفسه' : 'عرض صورة الصفحة الأصلية بجانب النص';
   if (isDocx && R.split) { R.split = false; $('#rwrap').classList.remove('split'); $('#bSplit').classList.remove('on'); }
@@ -450,10 +481,30 @@ function hlRegex(terms) {
   if (!parts.length) return null;
   return new RegExp('(' + parts.join('|') + ')', 'g');
 }
+function applyReaderTheme() { const P = $('#ptextPane'); P.classList.remove('th-light', 'th-sepia', 'th-dark'); P.classList.add('th-' + (SET.reader_theme || 'light')); }
+const READER_FONTS = ['Noto Naskh Arabic', 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Arial', 'Tahoma', 'Segoe UI', 'Times New Roman'];
+$('#bRset').onclick = e => {
+  e.stopPropagation(); $('#rset').classList.toggle('show');
+  $('#rsFont').innerHTML = READER_FONTS.map(f => `<option ${f === (SET.reader_font || 'Noto Naskh Arabic') ? 'selected' : ''}>${f}</option>`).join('');
+  updRset();
+};
+function updRset() { $('#rsSize').textContent = AR(SET.reader_size || 22); $('#rsLh').textContent = AR(Number(SET.reader_lh || 2).toFixed(2)); $$('.thbtn').forEach(b => b.classList.toggle('on', b.dataset.th === (SET.reader_theme || 'light'))); }
+async function setReader(k, v) { SET[k] = v; updRset(); if (R.page && !R.edit) renderPage(); else applyReaderTheme(); try { await call('set_settings', { [k]: v }); } catch (e) { } }
+$('#rset').addEventListener('click', e => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-rs]'), t = e.target.closest('[data-th]');
+  if (b && b.dataset.rs === 'size') setReader('reader_size', Math.max(14, Math.min(44, (SET.reader_size || 22) + +b.dataset.d)));
+  if (b && b.dataset.rs === 'lh') setReader('reader_lh', Math.round(Math.max(1.3, Math.min(2.8, Number(SET.reader_lh || 2) + +b.dataset.d)) * 100) / 100);
+  if (t) setReader('reader_theme', t.dataset.th);
+});
+$('#rset').addEventListener('change', e => { if (e.target.id === 'rsFont') setReader('reader_font', e.target.value); });
+document.addEventListener('click', e => { if (!e.target.closest('#rset') && !e.target.closest('#bRset')) $('#rset').classList.remove('show'); });
 function fmtLine(s, rx) {
   let h = esc(s);
   if (rx) h = h.replace(rx, '<mark>$1</mark>');
-  return h.replace(/\(([0-9٠-٩]{1,3})\)/g, (m, n) => `<a class="fnref" data-fn="${n}">(${n})</a>`);
+  h = h.replace(/\(([0-9٠-٩]{1,3})\)/g, (m, n) => `<a class="fnref" data-fn="${n}">(${n})</a>`);
+  // الأرقام اللاتينية تبدو ضخمة في الخطوط العربية التقليدية — اعرضها بخط متناسق (خارج وسوم HTML)
+  return h.split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part.replace(/[0-9]+(?:[.,/][0-9]+)*/g, '<span class="num">$&</span>')).join('');
 }
 function renderPage() {
   const p = R.page, P = $('#ptextPane');
@@ -469,11 +520,13 @@ function renderPage() {
     return;
   }
   const lines = (p.text || '').split('\n').filter(l => l.trim());
-  const body = lines.map(l => l.startsWith('## ') ? `<h3>${fmtLine(l.slice(3), rx)}</h3>` : `<p>${fmtLine(l, rx)}</p>`).join('') || '<p class="muted">— صفحة فارغة —</p>';
+  const lvOf = t => { const h = R.toc.find(x => x.volume === p.volume && x.pidx === p.pidx && x.title.trim() === t.trim()); const lv = h ? h.level : 3; return lv <= 1 ? 1 : lv <= 2 ? 2 : lv <= 3 ? 3 : lv <= 5 ? 4 : 5; };
+  const body = lines.map(l => l.startsWith('## ') ? `<h3 class="l${lvOf(l.slice(3))}">${fmtLine(l.slice(3), rx)}</h3>` : `<p>${fmtLine(l, rx)}</p>`).join('') || '<p class="muted">— صفحة فارغة —</p>';
   const fns = (p.footnotes || []).map(f => `<div class="fn" data-fnn="${esc(f.n ?? '')}"><b>(${AR(f.n ?? '')})</b> ${rx ? esc(f.text).replace(rx, '<mark>$1</mark>') : esc(f.text)}</div>`).join('');
   P.innerHTML = `${p.path && p.path.length ? `<div class="crumb">📑 ${p.path.map(esc).join(' ‹ ')}</div>` : ''}
     <div class="cite"><span class="badge acc">📌 ${esc(p.cite)}</span><button class="btn sm" id="cpCite">نسخ التوثيق</button><button class="btn sm" id="cpText">نسخ النص مع التوثيق</button></div>
-    <div class="ptext" style="font-family:'${esc(SET.reader_font || 'Traditional Arabic')}',serif;font-size:${SET.reader_size || 22}px">${body}</div>${fns ? `<div class="fns">${fns}</div>` : ''}`;
+    <div class="ptext" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic','Traditional Arabic',serif;font-size:${SET.reader_size || 22}px;line-height:${SET.reader_lh || 2}">${body}</div>${fns ? `<div class="fns" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic',serif;font-size:${Math.round((SET.reader_size || 22) * 0.78)}px">${fns}</div>` : ''}`;
+  applyReaderTheme();
   $('#cpCite').onclick = () => copy(p.cite);
   $('#cpText').onclick = () => copy((window.getSelection().toString() || (p.text || '').replace(/^## /gm, '')).trim() + '\n[' + p.cite + ']');
   P.scrollTop = 0;
@@ -609,7 +662,7 @@ async function exportDialog(id) {
   <label class="check"><input type="checkbox" id="xMk" checked> علامات أرقام الصفحات [ج١ ص٢٣]</label>
   <label class="check"><input type="checkbox" id="xToc" checked> فهرس الموضوعات (Word)</label>
   <label class="check"><input type="checkbox" id="xTash"> حذف التشكيل (PDF)</label>
-  <div class="row"><label>حجم الخط</label><input type="number" id="xSize" value="${SET.export_size || 16}" style="width:70px"><label>الخط</label><select id="xFont">${['Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman', 'Tahoma'].map(f => `<option ${f === (SET.export_font) ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
+  <div class="row"><label>حجم الخط</label><input type="number" id="xSize" value="${SET.export_size || 16}" style="width:70px"><label>الخط</label><select id="xFont">${['Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman', 'Tahoma'].map(f => `<option ${f === (SET.export_font) ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
   <div class="mfoot"><button class="btn pri" id="xGo">📤 تصدير</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
   let kind = 'docx';
   $('#xKind').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; kind = c.dataset.k; $$('#xKind .chip').forEach(x => x.classList.toggle('on', x === c)); };
@@ -641,8 +694,8 @@ async function renderSettings() {
     <div class="row"><label>ملفات تُعالج بالتوازي</label><input type="number" data-s="workers" value="${SET.workers}" min="1" max="16" style="width:80px"></div>
     <label class="check"><input type="checkbox" data-s="use_outline" ${SET.use_outline ? 'checked' : ''}> استخدام فهرس ملف PDF (الإشارات المرجعية) إن وُجد بدل الاكتشاف التلقائي</label></div>
   <div class="box"><h3>📖 القراءة والتصدير</h3>
-    <div class="row"><label>خط القراءة</label>${sel('reader_font', ['Traditional Arabic', 'Sakkal Majalla', 'Simplified Arabic', 'Arial', 'Tahoma', 'Segoe UI'].map(f => [f, f]))}<input type="number" data-s="reader_size" value="${SET.reader_size}" min="12" max="40" style="width:70px"></div>
-    <div class="row"><label>خط التصدير الافتراضي</label>${sel('export_font', ['Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman'].map(f => [f, f]))}<input type="number" data-s="export_size" value="${SET.export_size}" min="8" max="30" style="width:70px"></div></div>
+    <div class="row"><label>خط القراءة</label>${sel('reader_font', ['Noto Naskh Arabic', 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Arial', 'Tahoma', 'Segoe UI'].map(f => [f, f]))}<input type="number" data-s="reader_size" value="${SET.reader_size}" min="12" max="40" style="width:70px"></div>
+    <div class="row"><label>خط التصدير الافتراضي</label>${sel('export_font', ['Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman'].map(f => [f, f]))}<input type="number" data-s="export_size" value="${SET.export_size}" min="8" max="30" style="width:70px"></div></div>
   <div class="box"><h3>💾 البيانات</h3>
     <div class="row"><label>مكان قاعدة البيانات</label><span class="small" style="direction:ltr">${esc(i.data_dir)}</span></div>
     <div class="row"><label>الإحصائيات</label><span>${AR(i.stats.books)} كتاب • ${AR(i.stats.pages)} صفحة • OCR ${AR(i.stats.ocr)} • مراجَعة ${AR(i.stats.rev)}</span></div>

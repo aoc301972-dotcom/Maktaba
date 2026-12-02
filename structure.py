@@ -30,6 +30,25 @@ _HEAD_RE = [(k, lv, re.compile(r"^\s*(?:\(?\s*)?" + rx + r"(?:\s|:|$|،)")) for 
 FN_START = re.compile(r"^\s*(?:\(\s*([0-9٠-٩]{1,3})\s*\)|\[\s*([0-9٠-٩]{1,3})\s*\]|([0-9٠-٩]{1,3})\s*[-–\.\):]|(\*+))\s*")
 BODY_MARK = re.compile(r"\(([0-9٠-٩]{1,3})\)|\[([0-9٠-٩]{1,3})\]")
 PAGE_NUM_RE = re.compile(r"^\s*[-–—\[\(]?\s*(?:ص\s*)?([0-9٠-٩]{1,5})\s*[-–—\]\)]?\s*$")
+TOC_END = re.compile(r"(?:\.{2,}|…|\s)\s*[0-9\u0660-\u0669]{1,4}\s*$")
+
+
+def is_toc_entry(t):
+    """سطر من فهرس الكتاب نفسه: عنوان ينتهي برقم صفحة (مع نقاط أو بدونها)."""
+    t = t.strip()
+    if TOC_LINE.search(t):
+        return True
+    return bool(TOC_END.search(t)) and len(t.split()) >= 3
+
+
+def is_toc_lines(texts):
+    texts = [t for t in texts if t.strip()]
+    if len(texts) < 4:
+        return False
+    n = sum(1 for t in texts if is_toc_entry(t))
+    return n >= max(3, len(texts) * 0.4)
+
+
 TOC_LINE = re.compile(r"(?:\.{3,}|…{2,}|\s{3,})\s*[0-9٠-٩]{1,4}\s*$|^\s*[0-9٠-٩]{1,4}\s*(?:\.{3,}|…)")
 
 
@@ -271,7 +290,7 @@ def analyze_pages(pages, bsize=None, running=None, fill_printed=True):
                     continue
             keep.append(l)
         body, notes = split_footnotes({**p, "lines": keep}, bsize)
-        is_toc_page = sum(1 for l in body if TOC_LINE.search(l.text)) > max(3, len(body) * 0.35)
+        is_toc_page = is_toc_lines([l.text for l in body])
         heads = []
         paras = build_paragraphs(body, W)
         margins = _margins(body) if body else (0, W)
@@ -289,7 +308,7 @@ def analyze_pages(pages, bsize=None, running=None, fill_printed=True):
             cx = (min(l.x0 for l in para) + max(l.x1 for l in para)) / 2
             centered = abs(cx - (lm + rm) / 2) < (rm - lm) * 0.12 and max(l.x1 for l in para) - min(l.x0 for l in para) < (rm - lm) * 0.8
             is_head = False
-            if not is_toc_page and short and not TOC_LINE.search(t) and plausible_heading(t, first, ocr):
+            if not is_toc_page and short and not is_toc_entry(t) and plausible_heading(t, first, ocr):
                 if kind and (len(t.split()) <= 12 or big or first.bold):
                     is_head = True
                 elif big and (centered or not ocr) and len(t) >= 2 and not BODY_MARK.fullmatch(t.strip()):
@@ -346,7 +365,7 @@ _VOL_TOKEN = r"(?:ج|جـ|الجزء|جزء|المجلد|مجلد|م|vol|v|part|
 
 
 def _strip_ext(name):
-    return re.sub(r"\.(pdf|docx)$", "", name, flags=re.I)
+    return re.sub(r"\.(pdf|docx|doc)$", "", name, flags=re.I)
 
 
 def detect_volume(name, first_pages_text=""):
