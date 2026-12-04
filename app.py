@@ -15,7 +15,7 @@ import time
 import traceback
 
 APP_NAME = "مكتبة الباحث"
-APP_VERSION = "1.4.1"
+APP_VERSION = "1.5.0"
 
 
 def resource_path(name):
@@ -100,7 +100,8 @@ class Api:
                 "workers": g("workers", max(1, min(6, (os.cpu_count() or 2) // 2))), "ocr_lang": g("ocr_lang", "ara"), "deskew": g("deskew", True),
                 "use_outline": g("use_outline", True), "export_font": g("export_font", "Noto Naskh Arabic"), "export_size": g("export_size", 15),
                 "reader_font": g("reader_font", "Noto Naskh Arabic"), "reader_size": g("reader_size", 22),
-                "reader_theme": g("reader_theme", "light"), "reader_lh": g("reader_lh", 2)}
+                "reader_theme": g("reader_theme", "light"), "reader_lh": g("reader_lh", 2),
+                "lib_view": g("lib_view", "covers"), "recent": g("recent", []) or [], "marks": g("marks", {}) or {}}
 
     @safe
     def set_settings(self, d):

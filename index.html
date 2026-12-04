@@ -159,33 +159,159 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .kbd{font-family:Consolas,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:0 5px;font-size:11.5px;direction:ltr;display:inline-block}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--acc2);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+/* ================= الهوية الجديدة: زيتوني وذهبي ================= */
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic"),url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic Medium"),url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic SemiBold"),url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");font-weight:600 800;font-display:swap}
+:root{--acc:#4a5d23;--acc2:#e7e9d8;--acc3:#3b4a1c;--gold:#b8862b;--gold2:#d4a84a;--gold3:#8a6417;--bd:#e2dccb;--tx:#23261d;--mut:#6b6450;--bg:#f6f3ea;--paper:#fffdf6;--hl:#f1dc9c;--ui:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--naskh:"Noto Naskh Arabic","Traditional Arabic",serif}
+html,body{font-family:var(--ui)}
+.t,.card .t,.cv-t,.ptext,.fns,.res .s,.tocit .tt,#rBook,.logo,.rc-t,h2.sec{font-family:var(--naskh)}
+svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header{background:var(--acc3);border-bottom:0;color:#f6f3ea;gap:4px}
+.logo{color:#f6f3ea;font-size:20px;font-weight:700}
+.logo svg.ic{width:26px;height:26px;stroke:var(--gold2);stroke-width:1.6}
+.tab{color:#d9ddc8;font-weight:500;display:inline-flex;gap:7px;align-items:center}
+.tab:hover{background:rgba(246,243,234,.1);color:#fff}
+.tab.on{background:rgba(246,243,234,.15);color:#fff;box-shadow:inset 0 -2px 0 var(--gold2)}
+header #hstats{color:#cfd4bb}
+header .btn.pri{background:var(--gold2);border-color:var(--gold2);color:#23261d;font-weight:600}
+header .btn.pri:hover{background:#e0b85c;color:#23261d}
+.btn{border-color:#d6cfba;border-radius:8px}
+.btn.pri:hover{background:var(--acc3)}
+.side,.toolbar,.rbar,.sbox{background:#f6f3ea}
+.side{border-left-color:var(--bd)}
+.toolbar,.rbar,.sbox{border-bottom-color:var(--bd)}
+.main{background:var(--bg)}
+.box,.res,.card,#drawer,#jobbar,#modal .mbox{background:#fffdf8}
+.badge.ok{background:#e4ecd2;color:#3b5217}
+.badge.warn{background:#f6e7c4;color:#7a5512}
+.facet .badge{background:transparent}
+.empty .big svg.ic{width:56px;height:56px;stroke:var(--gold);stroke-width:1.3}
+/* المكتبة: أكمل القراءة */
+#recent{padding:18px 22px 0;display:none}
+#recent.show{display:block}
+h2.sec{margin:0 0 12px;font-size:20px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:10px}
+h2.sec small{font-family:var(--ui);font-size:12.5px;color:var(--mut);font-weight:400}
+.rc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rc{display:flex;gap:12px;padding:12px;background:#fffdf8;border:1px solid var(--bd);border-radius:12px;cursor:pointer;text-align:right;font:inherit;color:inherit}
+.rc:hover{border-color:var(--acc);box-shadow:0 4px 14px rgba(74,93,35,.1)}
+.rc .mini{width:50px;height:70px;flex:none;border-radius:3px 6px 6px 3px;box-shadow:inset -4px 0 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.rc .mini i{width:34px;height:50px;border:1px solid var(--gold2);border-radius:2px}
+.rc .inf{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rc-t{font-size:15.5px;font-weight:700;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .w{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .prog{margin-top:auto;background:#ece6d4}.rc .prog i{background:var(--gold3)}
+.shelfhead{display:flex;align-items:center;gap:10px;padding:22px 22px 0}
+/* المكتبة: الأغلفة على الرفوف */
+.books.covers{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 26px;padding:22px 26px 30px}
+.covers .card{background:transparent;border:0;padding:0;min-height:0;gap:8px;box-shadow:none}
+.covers .card:hover{box-shadow:none}
+.covers .card.sel{background:transparent}
+.covers .card.sel .cover{outline:3px solid var(--gold2);outline-offset:3px}
+.cover{position:relative;height:212px;border-radius:3px 8px 8px 3px;box-shadow:inset -7px 0 0 rgba(0,0,0,.2),0 6px 14px rgba(40,34,10,.2);padding:13px 13px 13px 19px;display:flex;transition:transform .15s}
+.covers .card:hover .cover{transform:translateY(-4px)}
+.cover::after{content:"";position:absolute;bottom:-12px;left:-14px;right:-14px;height:8px;background:#c9b58a;border-radius:1px;box-shadow:0 3px 4px rgba(60,45,10,.18)}
+.cover .fr{flex:1;border:1px solid var(--gold2);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px;text-align:center;overflow:hidden}
+.cv-t{font-size:17px;font-weight:700;line-height:1.5;color:#fbf6e6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cover .ln{width:26px;height:1px;background:var(--gold2);flex:none}
+.cover .au{font-family:var(--naskh);font-size:12.5px;color:#eadfbd;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.covers .card input[type=checkbox]{left:auto;right:-6px;top:-6px;z-index:2;opacity:0;transition:.15s}
+.covers .card:hover input[type=checkbox],.covers .card.sel input[type=checkbox]{opacity:1}
+.covers .card .below{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.covers .card .below .meta{margin:0}
+.covers .card .rv{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.covers .card .rv .prog{flex:1;height:4px;background:#e2dccb}.covers .card .rv .prog i{background:var(--acc)}
+.books.list{grid-template-columns:1fr;gap:6px}
+.list .card{flex-direction:row;align-items:center;min-height:0;padding:10px 40px 10px 14px;gap:14px}
+.list .card .cover{width:38px;height:54px;padding:4px 4px 4px 7px;box-shadow:inset -3px 0 0 rgba(0,0,0,.2)}
+.list .card .cover::after,.list .cover .fr>*{display:none}
+.list .card input[type=checkbox]{left:auto;right:12px;top:50%;margin-top:-8px}
+.list .card .lt{flex:1;min-width:0}
+.list .card .below{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.list .card .rv{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);width:150px}
+.list .card .rv .prog{flex:1}
+.covers .lt{display:none}
+.vt{display:flex;border:1px solid #d6cfba;border-radius:8px;overflow:hidden}
+.vt button{width:40px;height:34px;border:0;background:#fffdf8;color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vt button.on{background:var(--acc);color:#fff}
+/* القارئ */
+#rprog{height:4px;background:#d9d1b8}
+#rprog i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.rbar .btn.on{background:var(--gold2);border-color:var(--gold2);color:#23261d}
+.tocit{align-items:center;padding:6px 8px;gap:6px}
+.tocit .tw{width:18px;height:18px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--mut);border-radius:4px}
+.tocit .tw:hover{background:var(--acc2)}
+.tocit .tw svg.ic{width:14px;height:14px;transition:transform .15s}
+.tocit.closed .tw svg.ic{transform:rotate(90deg)}
+.tocit .kd{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;flex:none;background:#eee9dc;color:#5b5540}
+.tocit .kd.k0{background:var(--acc3);color:#fff}.tocit .kd.k1{background:var(--acc2);color:var(--acc3)}.tocit .kd.k2{background:#f3e6c4;color:#6b4a12}
+.tocit .tt{flex:1;font-size:15px;line-height:1.55}
+.tocit.top .tt{font-weight:700}
+.tocit.cur{background:var(--acc2)}
+.tocit.cur .tt{color:var(--acc3)}
+.tochead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 2px;font-size:12px;font-weight:600;color:var(--mut)}
+.tochead button{border:0;background:transparent;color:var(--acc);font:inherit;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px}
+.tochead button:hover{background:var(--acc2)}
+#marks{border-top:1px solid var(--bd);max-height:34%;overflow:auto;padding:4px 8px 10px}
+.mk{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+.mk:hover{background:var(--acc2)}
+.mk .sw{width:14px;height:11px;border-radius:2px;background:var(--hl);flex:none}
+.mk .bmi{color:var(--gold);flex:none}.mk .bmi svg.ic{width:15px;height:15px;fill:var(--gold);stroke:var(--gold)}
+.mk span.x{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk button{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:2px 5px;border-radius:4px;visibility:hidden}
+.mk:hover button{visibility:visible}
+#ptextPane{background:#efeadb;padding:28px 24px 40px}
+#ptextPane.th-dark{background:#15171a}
+#ptextPane.th-sepia{background:#e9dfc8}
+.sheet{max-width:860px;margin:0 auto;background:var(--rbg,#fffdf6);border:1px solid var(--rline,#e2dccb);border-radius:6px;box-shadow:0 8px 24px rgba(60,50,20,.08);padding:34px 52px 30px;position:relative}
+#ptextPane.th-light{--rbg:#fffdf6;--rline:#e7e0cc;--rhd:#3b4a1c;--rmut:#7a7260}
+.ribbon{position:absolute;top:-1px;left:36px;width:22px;height:34px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.ptext mark.uh{background:var(--hl);color:inherit;border-radius:2px;padding:0 2px;cursor:pointer}
+#ptextPane.th-dark .ptext mark.uh{background:#6b5520}
+.ptext .fnref{color:#fff;background:var(--acc);border-radius:9px;padding:0 5px;font-family:var(--ui);font-size:.58em;font-weight:600;margin:0 1px}
+#fnpop{position:fixed;z-index:60;max-width:420px;background:#fff;border:1px solid #d6cfba;border-top:3px solid var(--acc);border-radius:8px;box-shadow:0 10px 28px rgba(40,34,10,.18);padding:10px 14px;font-family:var(--naskh);font-size:16px;line-height:1.9;color:#23261d;display:none;pointer-events:none}
+#fnpop b{font-family:var(--ui);font-size:11px;color:var(--acc);display:block;margin-bottom:2px}
+.crumb{color:var(--gold3)!important;font-family:var(--ui)}
+#ptextPane.th-dark .crumb{color:#c9a75c!important}
+/* وضع التركيز */
+#app.focus{grid-template-rows:0 1fr}
+#app.focus header{overflow:hidden;padding:0}
+#app.focus #vRead{grid-template-columns:0 1fr}
+#app.focus #vRead>aside{overflow:hidden;border:0;padding:0!important}
+#app.focus .rbar .hide-f{display:none}
+@media (max-width:1600px){.rbar .hide-f .lb{display:none}.rbar .hide-f{padding:4px 8px}}
+#app.focus .rbar{background:transparent;border-bottom:0;justify-content:flex-start}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="logo"><span>📚</span>مكتبة الباحث</div>
-  <button class="tab on" data-view="vLib">📚 المكتبة</button>
-  <button class="tab" data-view="vRead">📖 القراءة والتحقيق</button>
-  <button class="tab" data-view="vSearch">🔍 البحث</button>
-  <button class="tab" data-view="vSet">⚙️ الإعدادات</button>
+  <div class="logo"><i data-ic="logo"></i>مكتبة الباحث</div>
+  <button class="tab on" data-view="vLib"><i data-ic="shelf"></i>المكتبة</button>
+  <button class="tab" data-view="vRead"><i data-ic="read"></i>القراءة والتحقيق</button>
+  <button class="tab" data-view="vSearch"><i data-ic="search"></i>البحث</button>
+  <button class="tab" data-view="vSet"><i data-ic="gear"></i>الإعدادات</button>
   <div class="grow"></div>
-  <span class="muted small" id="hstats"></span>
-  <button class="btn pri" id="bImport">➕ استيراد كتب</button>
+  <span class="small" id="hstats"></span>
+  <button class="btn pri" id="bImport"><i data-ic="plus"></i>إضافة كتب</button>
 </header>
 
 <section class="view on" id="vLib">
   <aside class="side" id="facets"></aside>
   <div class="main">
     <div class="toolbar">
-      <input type="text" id="libQ" placeholder="🔎 ابحث في العناوين والمؤلفين…" style="width:280px">
+      <input type="text" id="libQ" placeholder="ابحث في العناوين والمؤلفين…" style="width:280px">
       <select id="libSort"><option value="recent">الأحدث إضافة</option><option value="title">العنوان</option><option value="author">المؤلف</option><option value="pages">عدد الصفحات</option></select>
+      <div class="vt" id="libView"><button data-lv="covers" title="عرض الأغلفة" aria-label="عرض الأغلفة"><i data-ic="grid"></i></button><button data-lv="list" title="عرض القائمة" aria-label="عرض القائمة"><i data-ic="list"></i></button></div>
       <span class="grow"></span>
       <span id="selInfo" class="muted small"></span>
-      <button class="btn sm" id="bBulk" disabled>🏷️ تصنيف المحدد</button>
-      <button class="btn sm danger" id="bDelSel" disabled>🗑️ حذف المحدد</button>
+      <button class="btn sm" id="bBulk" disabled><i data-ic="tag"></i>تصنيف المحدد</button>
+      <button class="btn sm danger" id="bDelSel" disabled><i data-ic="trash"></i>حذف المحدد</button>
     </div>
-    <div class="scroll"><div class="books" id="books"></div><div class="pager" id="pager"></div></div>
+    <div class="scroll"><div id="recent"><h2 class="sec">أكمل القراءة</h2><div class="rc-row" id="recentRow"></div></div>
+      <div class="shelfhead"><h2 class="sec" style="margin:0">الرف <small id="shelfCount"></small></h2></div>
+      <div class="books covers" id="books"></div><div class="pager" id="pager"></div></div>
   </div>
 </section>
 
@@ -193,27 +319,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <aside class="side" style="padding:0;display:flex;flex-direction:column">
     <div style="padding:12px;border-bottom:1px solid var(--bd)">
       <div id="rBook" style="font-weight:700;line-height:1.5">اختر كتاباً من المكتبة</div>
-      <div class="row" style="margin:8px 0 0"><select id="rVol" style="flex:1"></select><button class="btn sm" id="bTocEdit" title="تعديل الفهرس">✏️</button></div>
+      <div class="row" style="margin:8px 0 0"><select id="rVol" style="flex:1"></select><button class="btn sm" id="bTocEdit" title="تعديل الفهرس" aria-label="تعديل الفهرس"><i data-ic="pen"></i></button></div>
     </div>
+    <div class="tochead"><span>الفهرس</span><button id="bTocFold">طيّ الكل</button></div>
     <div class="toc" id="toc" style="overflow:auto;flex:1"></div>
+    <div id="marks"></div>
   </aside>
   <div class="main">
     <div class="rbar">
-      <button class="btn sm" id="bPrev" title="الصفحة السابقة (PageUp)">→</button>
+      <button class="btn sm" id="bPrev" title="الصفحة السابقة (PageUp)" aria-label="الصفحة السابقة"><i data-ic="next"></i></button>
       <input type="text" class="pgnum" id="rPage" title="رقم الصفحة المطبوع — اكتب رقماً واضغط Enter">
-      <button class="btn sm" id="bNext" title="الصفحة التالية (PageDown)">←</button>
+      <button class="btn sm" id="bNext" title="الصفحة التالية (PageDown)" aria-label="الصفحة التالية"><i data-ic="prev"></i></button>
       <span class="muted small" id="rPos"></span>
-      <span id="rStatus"></span>
+      <span id="rStatus" class="hide-f"></span>
       <span class="grow"></span>
-      <button class="btn sm" id="bSplit" title="عرض صورة الصفحة الأصلية بجانب النص">🖼️ الأصل</button>
-      <button class="btn sm" id="bEdit" title="تحرير النص والهوامش (E)">✏️ تحرير</button>
-      <button class="btn sm" id="bReviewed" title="تمّت المراجعة (R)">✅ مراجَعة</button>
-      <button class="btn sm" id="bNextUnrev" title="الانتقال لأول صفحة لم تُراجع">⏭️ غير المراجَع</button>
-      <button class="btn sm" id="bOcr" title="إعادة التعرف الضوئي لهذه الصفحة">🔠 OCR</button>
-      <button class="btn sm" id="bFind" title="بحث داخل هذا الكتاب">🔍</button>
-      <button class="btn sm" id="bExport" title="تصدير الكتاب">📤 تصدير</button>
+      <button class="btn sm" id="bFocus" title="وضع التركيز: إخفاء كل شيء ما عدا النص (F)"><i data-ic="focus"></i><span class="lb">تركيز</span></button>
+      <button class="btn sm" id="bMark" title="علامة مرجعية على هذه الصفحة (B)"><i data-ic="bookmark"></i><span class="lb">علامة</span></button>
+      <button class="btn sm" id="bHl" title="ظلّل النص المحدد (H)"><i data-ic="hl"></i><span class="lb">تظليل</span></button>
+      <button class="btn sm hide-f" id="bSplit" title="عرض صورة الصفحة الأصلية بجانب النص"><i data-ic="image"></i><span class="lb">الأصل</span></button>
+      <button class="btn sm hide-f" id="bEdit" title="تحرير النص والهوامش (E)"><i data-ic="pen"></i><span class="lb">تحرير</span></button>
+      <button class="btn sm hide-f" id="bReviewed" title="تمّت المراجعة (R)"><i data-ic="check"></i><span class="lb">مراجَعة</span></button>
+      <button class="btn sm hide-f" id="bNextUnrev" title="الانتقال لأول صفحة لم تُراجع"><i data-ic="skip"></i><span class="lb">غير المراجَع</span></button>
+      <button class="btn sm hide-f" id="bOcr" title="إعادة التعرف الضوئي لهذه الصفحة"><i data-ic="scan"></i><span class="lb">OCR</span></button>
+      <button class="btn sm hide-f" id="bFind" title="بحث داخل هذا الكتاب" aria-label="بحث داخل هذا الكتاب"><i data-ic="search"></i></button>
+      <button class="btn sm hide-f" id="bExport" title="تصدير الكتاب"><i data-ic="export"></i><span class="lb">تصدير</span></button>
       <button class="btn sm" id="bRset" title="إعدادات القراءة: الخط والحجم والألوان"><b>Aa</b></button>
     </div>
+    <div id="rprog"><i id="rprogBar"></i></div>
     <div class="rwrap" id="rwrap" style="position:relative">
     <div id="rset"><b>إعدادات القراءة</b>
       <div class="row"><label style="min-width:70px">الحجم</label><button class="btn sm" data-rs="size" data-d="-2">أ −</button><span id="rsSize" style="min-width:34px;text-align:center"></span><button class="btn sm" data-rs="size" data-d="2">أ +</button></div>
@@ -221,7 +353,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <div class="row"><label style="min-width:70px">الخط</label><select id="rsFont" style="flex:1"></select></div>
       <div class="row"><span class="thbtn" data-th="light" style="background:#fff;color:#1f2328">فاتح</span><span class="thbtn" data-th="sepia" style="background:#f7f0e1;color:#3a2f1f">ورقي</span><span class="thbtn" data-th="dark" style="background:#1c1e22;color:#d7d9dc">ليلي</span></div>
     </div>
-      <div class="pane" id="ptextPane"><div class="empty"><div class="big">📖</div>افتح كتاباً من المكتبة لقراءته ومراجعته</div></div>
+      <div class="pane" id="ptextPane"><div class="empty"><div class="big"><i data-ic="read"></i></div>افتح كتاباً من المكتبة لقراءته ومراجعته</div></div>
       <div class="pane img" id="pimgPane"><div class="row" style="justify-content:center;margin:0 0 8px"><button class="btn sm" id="zOut">－</button><button class="btn sm" id="zIn">＋</button></div><img id="pimg" alt=""></div>
     </div>
   </div>
@@ -252,8 +384,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
     <div class="row" style="margin:0"><button class="btn sm" data-sx="docx">Word</button><button class="btn sm" data-sx="txt">TXT</button><button class="btn sm" data-sx="json">JSON</button></div>
   </aside>
   <div class="main">
-    <div class="sbox"><input type="text" class="q" id="sQ" placeholder="اكتب كلمة أو عبارة أو جذراً… (مثال: فضل العلم)"><button class="btn pri" id="bSearch">🔍 بحث</button><span class="muted small" id="sInfo"></span></div>
-    <div class="scroll" id="sRes"><div class="empty"><div class="big">🔍</div>ابحث في كل كتب المكتبة: بالكلمات أو العبارة أو الجذر<br><span class="small">التشكيل والهمزات والتاء المربوطة لا تؤثر على النتائج</span></div></div>
+    <div class="sbox"><input type="text" class="q" id="sQ" placeholder="اكتب كلمة أو عبارة أو جذراً… (مثال: فضل العلم)"><button class="btn pri" id="bSearch"><i data-ic="search"></i>بحث</button><span class="muted small" id="sInfo"></span></div>
+    <div class="scroll" id="sRes"><div class="empty"><div class="big"><i data-ic="search"></i></div>ابحث في كل كتب المكتبة: بالكلمات أو العبارة أو الجذر<br><span class="small">التشكيل والهمزات والتاء المربوطة لا تؤثر على النتائج</span></div></div>
   </div>
 </section>
 
@@ -265,12 +397,38 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="small muted" id="jPhase" style="margin:6px 0"></div><div class="prog"><i id="jBar" style="width:0"></i></div><div class="small" id="jNums" style="margin-top:6px"></div><div class="prog" style="margin-top:6px"><i id="jBar2" style="width:0;background:#b45309"></i></div><div class="log" id="jLogBox"></div></div>
 <div id="modal"><div class="mbox" id="mbox"></div></div>
 <div id="toast"></div>
+<div id="fnpop"></div>
 
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const AR = n => String(n ?? '').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ---------------- أيقونات خطية ---------------- */
+const ICONS = {
+  logo: 'M4 19V5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM11 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7M14 8h3M14 12h3',
+  shelf: 'M4 4h3v16H4zM9 4h3v16H9zM14.5 5.2l2.9-.8 3.6 14.4-2.9.8zM3 21h18',
+  read: 'M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+  gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  plus: 'M12 5v14M5 12h14', grid: 'M4 4h6v7H4zM14 4h6v7h-6zM4 14h6v6H4zM14 14h6v6h-6z', list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  tag: 'M20 12l-8 8-8-8V4h8zM8 8h.01', trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', next: 'M9 6l6 6-6 6', prev: 'M15 6l-6 6 6 6',
+  focus: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', bookmark: 'M6 3h12v18l-6-4-6 4z', hl: 'M4 20h7M14 4l6 6-9 9H5v-6z',
+  image: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', check: 'M5 12l5 5 9-10', skip: 'M5 5l8 7-8 7zM17 5v14',
+  scan: 'M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M8 9h8M8 12h8M8 15h5', export: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  warn: 'M12 3l10 18H2zM12 10v4M12 17h.01', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
+  chev: 'M6 9l6 6 6-6', x: 'M6 6l12 12M18 6L6 18'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
+function hydrateIcons(root = document) { $$('i[data-ic]', root).forEach(i => { i.outerHTML = ic(i.dataset.ic); }); }
+hydrateIcons();
+
+/* ألوان الأغلفة حسب العلم */
+const SCI_COLORS = { 'التفسير وعلوم القرآن': '#2f5d3a', 'الحديث وعلومه': '#1f5a5e', 'العقيدة': '#6e2a2a', 'الفقه': '#4a5d23', 'أصول الفقه': '#6b4a22', 'اللغة والنحو': '#28406b', 'التاريخ والسير': '#5e3b1e', 'الأدب': '#5b2c55', 'التزكية والآداب': '#335c50', 'الفكر والدراسات المعاصرة': '#3d4652', 'الفلسفة والمنطق': '#4b3a63', 'القانون': '#40403a', 'الاقتصاد': '#2d4f6b' };
+const SCI_FALLBACK = ['#4a5d23', '#1f5a5e', '#6e2a2a', '#28406b', '#6b4a22', '#4b3a63', '#5e3b1e', '#335c50'];
+function sciColor(s) { if (!s) return '#5b5a4c'; if (SCI_COLORS[s]) return SCI_COLORS[s]; let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SCI_FALLBACK[h % SCI_FALLBACK.length]; }
 
 /* ---------------- الاتصال بالبرنامج ---------------- */
 let ready;
@@ -284,7 +442,7 @@ async function call(name, ...args) {
     if (window.pywebview && window.pywebview.api) r = await window.pywebview.api[name](...args);
     else r = await (await fetch('/api/' + name, { method: 'POST', body: JSON.stringify(args) })).json();
   } catch (e) { toast('خطأ في الاتصال: ' + e.message); throw e; }
-  if (r && typeof r === 'object' && r.__error) { toast('⚠️ ' + r.__error, 6000); throw new Error(r.__error); }
+  if (r && typeof r === 'object' && r.__error) { toast('' + r.__error, 6000); throw new Error(r.__error); }
   return r;
 }
 
@@ -294,9 +452,9 @@ function toast(m, ms = 2800, html) { const t = $('#toast'); t.classList.toggle('
 function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('show'); }
 function closeModal() { $('#modal').classList.remove('show'); }
 $('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal') closeModal(); });
-function show(view) { $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === view)); $$('.view').forEach(v => v.classList.toggle('on', v.id === view)); if (view === 'vSearch') { loadSearchFilters(); setTimeout(() => $('#sQ').focus(), 50); } if (view === 'vSet') renderSettings(); }
+function show(view) { $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === view)); $$('.view').forEach(v => v.classList.toggle('on', v.id === view)); if (view === 'vSearch') { loadSearchFilters(); setTimeout(() => $('#sQ').focus(), 50); } if (view === 'vSet') renderSettings(); if (view === 'vLib') renderRecent(); if (view !== 'vRead') setFocus(false); }
 $$('.tab').forEach(t => t.onclick = () => show(t.dataset.view));
-function savedToast(path, msg) { if (!path) return; toast(`${esc(msg)} <button onclick="call('show_in_folder', ${esc(JSON.stringify(path))})">📂 فتح المجلد</button><button onclick="call('open_file', ${esc(JSON.stringify(path))})">👁️ فتح</button>`, 9000, true); }
+function savedToast(path, msg) { if (!path) return; toast(`${esc(msg)} <button onclick="call('show_in_folder', ${esc(JSON.stringify(path))})">فتح المجلد</button><button onclick="call('open_file', ${esc(JSON.stringify(path))})">فتح</button>`, 9000, true); }
 const SCIENCES = ['التفسير وعلوم القرآن', 'الحديث وعلومه', 'العقيدة', 'الفقه', 'أصول الفقه', 'اللغة والنحو', 'التاريخ والسير', 'الأدب', 'التزكية والآداب', 'الفكر والدراسات المعاصرة', 'العلوم الاجتماعية', 'الاقتصاد', 'القانون', 'الفلسفة والمنطق', 'العلوم التطبيقية', 'أخرى'];
 const KIND_NAMES = { 0: 'جزء', 1: 'كتاب', 2: 'باب', 3: 'فصل', 4: 'مبحث', 5: 'مطلب', 6: 'فرع', 7: 'مسألة' };
 async function refreshStats() { try { const i = await call('info'); INFO = i; const s = i.stats || {}; $('#hstats').textContent = `${AR(s.books || 0)} كتاب • ${AR(s.pages || 0)} صفحة`; } catch (e) { } }
@@ -309,7 +467,7 @@ $('#bImport').onclick = () => modal(`<h2>➕ استيراد كتب</h2>
   الكتب متعددة الأجزاء تُجمع تلقائياً إذا كانت أسماء ملفاتها مثل: <b>«اسم الكتاب - المؤلف ج1.pdf»</b></p>
   <div class="form" style="margin:12px 0"><label>العلم (اختياري)</label><select id="iSci"><option value="">تلقائي حسب العنوان</option>${SCIENCES.map(s => `<option>${s}</option>`).join('')}</select>
   <label>المؤلف (اختياري)</label><input type="text" id="iAuth" placeholder="إن كانت كل الكتب لمؤلف واحد"><label>الموضوع (اختياري)</label><input type="text" id="iTopic"></div>
-  <div class="mfoot"><button class="btn pri" id="iFiles">📄 اختيار ملفات</button><button class="btn pri" id="iFolder">📁 اختيار مجلد</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`) || bindImport();
+  <div class="mfoot"><button class="btn pri" id="iFiles">اختيار ملفات</button><button class="btn pri" id="iFolder">اختيار مجلد</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`) || bindImport();
 function bindImport() {
   const meta = () => ({ science: $('#iSci').value, author: $('#iAuth').value.trim(), topic: $('#iTopic').value.trim() });
   $('#iFiles').onclick = async () => { const m = meta(); const ps = await call('pick_files'); if (ps && ps.length) { closeModal(); doImport(ps, m); } };
@@ -352,8 +510,8 @@ async function loadFacets() {
   const block = (key, title, emptyName) => `<h4>${title}</h4>` + `<div class="facet ${LF[key] === undefined ? 'on' : ''}" data-f="${key}" data-v="__all"><span>الكل</span></div>` +
     FAC[key].slice(0, key === 'author' ? 60 : 40).map(r => `<div class="facet ${LF[key] === r.v ? 'on' : ''}" data-f="${key}" data-v="${esc(r.v)}"><span>${esc(r.v || emptyName)}</span><span class="badge">${AR(r.c)}</span></div>`).join('');
   const st = { done: 'مكتملة', pending: 'قيد المعالجة', error: 'بها أخطاء' };
-  $('#facets').innerHTML = block('science', '🗂️ العلوم', 'غير مصنّف') + block('author', '✍️ المؤلفون', 'مؤلف غير محدد') + block('topic', '🏷️ المواضيع', 'بدون موضوع') +
-    `<h4>📊 الحالة</h4><div class="facet ${!LF.status ? 'on' : ''}" data-f="status" data-v=""><span>الكل</span></div>` +
+  $('#facets').innerHTML = block('science', 'العلوم', 'غير مصنّف') + block('author', 'المؤلفون', 'مؤلف غير محدد') + block('topic', 'المواضيع', 'بدون موضوع') +
+    `<h4>الحالة</h4><div class="facet ${!LF.status ? 'on' : ''}" data-f="status" data-v=""><span>الكل</span></div>` +
     FAC.status.map(r => `<div class="facet ${LF.status === r.v ? 'on' : ''}" data-f="status" data-v="${r.v}"><span>${st[r.v] || r.v}</span><span class="badge">${AR(r.c)}</span></div>`).join('') +
     `<div class="facet ${LF.status === 'ocr' ? 'on' : ''}" data-f="status" data-v="ocr"><span>تحتوي صفحات مصوّرة</span></div><div class="facet ${LF.status === 'unreviewed' ? 'on' : ''}" data-f="status" data-v="unreviewed"><span>لم تكتمل مراجعتها</span></div>`;
 }
@@ -364,17 +522,23 @@ async function loadLib(quiet) {
   const r = await call('books', LF);
   const B = $('#books');
   if (!r.total && !LF.q && !LF.science && !LF.author && !LF.topic && !LF.status) {
-    B.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">📚</div><h2>مكتبتك فارغة</h2><p>ابدأ باستيراد كتب PDF — نصية أو مصوّرة</p><button class="btn pri" onclick="$('#bImport').click()">➕ استيراد كتب</button></div>`;
+    B.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">${ic('logo')}</div><h2>مكتبتك فارغة</h2><p>ابدأ باستيراد كتب PDF — نصية أو مصوّرة</p><button class="btn pri" onclick="$('#bImport').click()">➕ استيراد كتب</button></div>`;
     $('#pager').innerHTML = ''; return;
   }
+  B.className = 'books ' + (SET.lib_view === 'list' ? 'list' : 'covers');
+  $$('#libView button').forEach(x => x.classList.toggle('on', x.dataset.lv === (SET.lib_view === 'list' ? 'list' : 'covers')));
+  $('#shelfCount').textContent = `${AR(r.total)} كتاب`;
   B.innerHTML = r.books.map(b => {
     const rev = b.pages ? Math.round(b.reviewed / b.pages * 100) : 0;
-    const st = b.status === 'done' ? '' : b.status === 'error' || b.errors ? '<span class="badge err">خطأ</span>' : '<span class="badge warn">⏳ قيد المعالجة</span>';
-    return `<div class="card ${selected.has(b.id) ? 'sel' : ''}" data-id="${b.id}"><input type="checkbox" data-chk="${b.id}" ${selected.has(b.id) ? 'checked' : ''}>
-      <div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || 'مؤلف غير محدد')}${b.author_death ? ` (ت ${esc(b.author_death)})` : ''}</div>
-      <div class="meta">${b.science ? `<span class="badge acc">${esc(b.science)}</span>` : ''}${b.vols > 1 ? `<span class="badge">${AR(b.vols)} أجزاء</span>` : ''}<span class="badge">${AR(b.pages)} صفحة</span>${b.ocr_pages ? `<span class="badge warn">OCR ${AR(b.ocr_pages)}</span>` : ''}${st}</div>
-      ${b.pages ? `<div class="prog" title="نسبة المراجعة ${rev}%"><i style="width:${rev}%;background:var(--ok)"></i></div><div class="small muted">المراجعة: ${AR(rev)}%</div>` : ''}</div>`;
+    const st = b.status === 'done' ? '' : b.status === 'error' || b.errors ? '<span class="badge err">خطأ</span>' : '<span class="badge warn">قيد المعالجة</span>';
+    const au = b.author || 'مؤلف غير محدد';
+    return `<div class="card ${selected.has(b.id) ? 'sel' : ''}" data-id="${b.id}" title="${esc(b.title)} — ${esc(au)}"><input type="checkbox" data-chk="${b.id}" aria-label="تحديد" ${selected.has(b.id) ? 'checked' : ''}>
+      <div class="cover" style="background:${sciColor(b.science)}"><div class="fr"><div class="cv-t">${esc(b.title)}</div><div class="ln"></div><div class="au">${esc(b.author || '')}</div></div></div>
+      <div class="lt"><div class="t">${esc(b.title)}</div><div class="a">${esc(au)}${b.author_death ? ` (ت ${esc(b.author_death)})` : ''}</div></div>
+      <div class="below">${b.pages ? `<div class="rv" title="نسبة المراجعة ${rev}%"><div class="prog"><i style="width:${rev}%"></i></div><span>مراجعة ${AR(rev)}٪</span></div>` : ''}
+      <div class="meta">${SET.lib_view === 'list' && b.science ? `<span class="badge acc">${esc(b.science)}</span>` : ''}${b.vols > 1 ? `<span class="badge">${AR(b.vols)} أجزاء</span>` : ''}${SET.lib_view === 'list' ? `<span class="badge">${AR(b.pages)} صفحة</span>` : ''}${b.ocr_pages ? `<span class="badge warn">OCR ${AR(b.ocr_pages)}</span>` : ''}${st}</div></div></div>`;
   }).join('') || `<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة</div>`;
+  renderRecent();
   const pages = Math.ceil(r.total / LF.limit), cur = LF.offset / LF.limit;
   $('#pager').innerHTML = pages > 1 ? `<button class="btn sm" ${cur <= 0 ? 'disabled' : ''} data-pg="${cur - 1}">السابق</button><span class="muted">صفحة ${AR(cur + 1)} من ${AR(pages)} • ${AR(r.total)} كتاب</span><button class="btn sm" ${cur >= pages - 1 ? 'disabled' : ''} data-pg="${cur + 1}">التالي</button>` : `<span class="muted small">${AR(r.total)} كتاب</span>`;
 }
@@ -384,11 +548,32 @@ $('#books').onclick = e => {
   if (chk) { const id = +chk.dataset.chk; chk.checked ? selected.add(id) : selected.delete(id); chk.closest('.card').classList.toggle('sel', chk.checked); updSel(); return; }
   const c = e.target.closest('.card'); if (c) openDrawer(+c.dataset.id);
 };
-$('#books').ondblclick = e => { const c = e.target.closest('.card'); if (c) { closeDrawer(); openBook(+c.dataset.id); } };
+let noDrawerUntil = 0;
+$('#books').ondblclick = e => { const c = e.target.closest('.card'); if (c) { noDrawerUntil = Date.now() + 1500; closeDrawer(); openBook(+c.dataset.id); } };
+$('#libView').onclick = async e => { const b = e.target.closest('[data-lv]'); if (!b) return; SET.lib_view = b.dataset.lv; loadLib(); try { await call('set_settings', { lib_view: SET.lib_view }); } catch (er) { } };
+/* أكمل القراءة: آخر الكتب المفتوحة ومكان التوقف */
+function renderRecent() {
+  const rec = (SET.recent || []).slice(0, 4);
+  $('#recent').classList.toggle('show', rec.length > 0);
+  $('#recentRow').innerHTML = rec.map((x, i) => `<button class="rc" data-ri="${i}"><span class="mini" style="background:${sciColor(x.science)}"><i></i></span><span class="inf"><span class="rc-t">${esc(x.title)}</span><span class="w">${x.where ? 'توقفت عند: ' + esc(x.where) : esc(x.author || '')}</span><span class="prog"><i style="width:${x.pct || 0}%"></i></span><span class="w">${AR(x.page)} • ${AR(x.pct || 0)}٪</span></span></button>`).join('');
+}
+$('#recentRow').onclick = e => { const b = e.target.closest('[data-ri]'); if (!b) return; const x = SET.recent[+b.dataset.ri]; openBook(x.id, x.volume, x.pidx); };
+let recentT;
+function rememberPosition() {
+  const b = R.book, p = R.page; if (!b || !p) return;
+  const before = b.volumes.filter(v => v.volume < p.volume).reduce((a, v) => a + v.pages, 0);
+  const total = b.volumes.reduce((a, v) => a + v.pages, 0) || 1;
+  const pct = Math.round((before + p.pidx + 1) / total * 100);
+  $('#rprogBar').style.width = pct + '%';
+  const where = (p.path && p.path.length ? p.path.slice(-2).join(' — ') : '');
+  const item = { id: b.id, title: b.title, author: b.author || '', science: b.science || '', volume: p.volume, pidx: p.pidx, page: (b.volumes.length > 1 ? 'ج' + p.volume + ' ص ' : 'ص ') + (p.printed || p.pidx + 1), pct, where };
+  SET.recent = [item, ...(SET.recent || []).filter(x => x.id !== b.id)].slice(0, 8);
+  clearTimeout(recentT); recentT = setTimeout(() => call('set_settings', { recent: SET.recent }).catch(() => { }), 800);
+}
 function updSel() { $('#selInfo').textContent = selected.size ? `محدد: ${AR(selected.size)}` : ''; $('#bBulk').disabled = $('#bDelSel').disabled = !selected.size; }
 $('#bDelSel').onclick = () => modal(`<h2>حذف ${AR(selected.size)} كتاب من المكتبة؟</h2><p class="muted">تُحذف النصوص والفهارس من البرنامج فقط، ولا تُحذف ملفات PDF الأصلية من جهازك.</p><div class="mfoot"><button class="btn pri" id="dOk">حذف</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`) || ($('#dOk').onclick = async () => { await call('delete_books', [...selected]); selected.clear(); updSel(); closeModal(); loadLib(); loadFacets(); refreshStats(); });
 $('#bBulk').onclick = () => {
-  modal(`<h2>🏷️ تصنيف ${AR(selected.size)} كتاب</h2><p class="muted small">اترك الحقل فارغاً إن لم ترد تغييره</p>
+  modal(`<h2>تصنيف ${AR(selected.size)} كتاب</h2><p class="muted small">اترك الحقل فارغاً إن لم ترد تغييره</p>
   <div class="form"><label>العلم</label><input type="text" id="bSci" list="sciList"><label>الموضوع</label><input type="text" id="bTop"><label>المؤلف</label><input type="text" id="bAu"><label>وسوم</label><input type="text" id="bTags"></div>
   <datalist id="sciList">${SCIENCES.map(s => `<option>${s}</option>`).join('')}</datalist>
   <div class="mfoot"><button class="btn pri" id="bOk">حفظ</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
@@ -399,17 +584,18 @@ $('#bBulk').onclick = () => {
 let DB_ = null;
 async function openDrawer(id) {
   const b = await call('book', id); DB_ = b;
+  if (Date.now() < noDrawerUntil) return;
   $('#dTitle').textContent = b.title;
   const f = (k, l, type) => `<label>${l}</label>${type === 'sci' ? `<input type="text" data-bf="${k}" value="${esc(b[k] || '')}" list="sciList2">` : `<input type="text" data-bf="${k}" value="${esc(b[k] || '')}">`}`;
-  $('#dBody').innerHTML = `<div class="row" style="margin-top:0"><button class="btn pri" id="dOpen">📖 قراءة ومراجعة</button><button class="btn" id="dExp">📤 تصدير</button><button class="btn" id="dFind">🔍 بحث في الكتاب</button></div>
+  $('#dBody').innerHTML = `<div class="row" style="margin-top:0"><button class="btn pri" id="dOpen">قراءة ومراجعة</button><button class="btn" id="dExp">تصدير</button><button class="btn" id="dFind">بحث في الكتاب</button></div>
   <h4>البيانات والتصنيف</h4><div class="form">${f('title', 'العنوان')}${f('author', 'المؤلف')}${f('author_death', 'سنة الوفاة')}${f('science', 'العلم', 'sci')}${f('topic', 'الموضوع')}${f('tags', 'وسوم')}${f('muhaqqiq', 'المحقق')}${f('publisher', 'الناشر')}${f('edition', 'الطبعة')}${f('notes', 'ملاحظات')}</div>
   <datalist id="sciList2">${SCIENCES.map(s => `<option>${s}</option>`).join('')}</datalist>
-  <div class="row"><button class="btn pri sm" id="dSave">💾 حفظ البيانات</button></div>
+  <div class="row"><button class="btn pri sm" id="dSave">حفظ البيانات</button></div>
   <h4>الأجزاء والصفحات</h4>
   ${b.volumes.map(v => `<div class="row small" style="margin:4px 0"><b>الجزء ${AR(v.volume)}</b><span class="muted">${AR(v.pages)} صفحة${v.pmin ? ` (ص${AR(v.pmin)}–${AR(v.pmax)})` : ''}</span>${v.ocr ? `<span class="badge warn">OCR ${AR(v.ocr)}</span>` : ''}<span class="badge ok">مراجَع ${AR(v.reviewed || 0)}</span></div>`).join('') || '<div class="muted small">لم تُعالج بعد</div>'}
   ${b.needs_ocr ? `<div class="badge err" style="margin:6px 0">${AR(b.needs_ocr)} صفحة تحتاج OCR ولم تُعالج</div>` : ''}
-  <h4>الملفات</h4><div class="files">${b.files.map(x => `<div><span>${x.status === 'done' ? '✅' : x.status === 'error' ? '⚠️' : '⏳'}</span><span style="flex:1;word-break:break-all">ج${AR(x.volume)} — ${esc(x.name)}${x.error ? `<br><span style="color:var(--err)">${esc(x.error)}</span>` : ''}${x.exists ? '' : '<br><span style="color:var(--err)">الملف غير موجود في مكانه</span>'}</span>${x.exists ? `<button class="btn sm" data-showf="${esc(x.path)}">📂</button>` : `<button class="btn sm" data-relink="${x.id}">تحديد المكان</button>`}</div>`).join('')}</div>
-  <h4>المعالجة</h4><div class="row"><button class="btn sm" id="dRe">🔄 إعادة المعالجة</button><button class="btn sm" id="dReOcr">🔠 إعادة OCR لكل الصفحات</button><button class="btn sm danger" id="dDel">🗑️ حذف من المكتبة</button></div>`;
+  <h4>الملفات</h4><div class="files">${b.files.map(x => `<div><span>${ic(x.status === 'done' ? 'check' : x.status === 'error' ? 'warn' : 'clock')}</span><span style="flex:1;word-break:break-all">ج${AR(x.volume)} — ${esc(x.name)}${x.error ? `<br><span style="color:var(--err)">${esc(x.error)}</span>` : ''}${x.exists ? '' : '<br><span style="color:var(--err)">الملف غير موجود في مكانه</span>'}</span>${x.exists ? `<button class="btn sm" data-showf="${esc(x.path)}"></button>` : `<button class="btn sm" data-relink="${x.id}">تحديد المكان</button>`}</div>`).join('')}</div>
+  <h4>المعالجة</h4><div class="row"><button class="btn sm" id="dRe">إعادة المعالجة</button><button class="btn sm" id="dReOcr">إعادة OCR لكل الصفحات</button><button class="btn sm danger" id="dDel">حذف من المكتبة</button></div>`;
   $('#drawer').classList.add('show');
   $('#dSave').onclick = async () => { const fields = {}; $$('[data-bf]').forEach(i => fields[i.dataset.bf] = i.value.trim()); await call('update_book', id, fields); toast('تم الحفظ ✓'); loadLib(); loadFacets(); $('#dTitle').textContent = fields.title; };
   $('#dOpen').onclick = () => { closeDrawer(); openBook(id); };
@@ -429,23 +615,42 @@ let R = { book: null, page: null, toc: [], split: false, edit: false, terms: nul
 async function openBook(id, volume, pidx, terms) {
   show('vRead');
   const b = await call('book', id);
-  R.book = b; R.terms = terms || null;
+  if (!b) { SET.recent = (SET.recent || []).filter(x => x.id !== id); call('set_settings', { recent: SET.recent }).catch(() => { }); renderRecent(); show('vLib'); return toast('هذا الكتاب لم يعد في المكتبة'); }
+  R.book = b; R.terms = terms || null; R.folded = null;
   $('#rBook').innerHTML = `${esc(b.title)}<div class="small muted">${esc(b.author || '')}</div>`;
   $('#rVol').innerHTML = b.volumes.map(v => `<option value="${v.volume}">الجزء ${AR(v.volume)}</option>`).join('');
   $('#rVol').style.display = b.volumes.length > 1 ? '' : 'none';
   R.toc = await call('toc', id);
   await goPage(volume ?? (b.volumes[0] || {}).volume ?? 1, pidx || 0);
 }
+function tocTree() {
+  // لكل عنوان: هل له أبناء؟ ومن هو أبوه المباشر؟
+  const T = R.toc, par = new Array(T.length).fill(-1), kids = new Array(T.length).fill(false), stack = [];
+  T.forEach((t, i) => { while (stack.length && T[stack[stack.length - 1]].level >= t.level) stack.pop(); if (stack.length) { par[i] = stack[stack.length - 1]; kids[par[i]] = true; } stack.push(i); });
+  return { par, kids };
+}
 function renderToc() {
   const cur = R.page;
-  let curId = null;
-  if (cur) for (const t of R.toc) if (t.volume < cur.volume || (t.volume === cur.volume && t.pidx <= cur.pidx)) curId = t.id;
+  let curI = -1;
+  if (cur) R.toc.forEach((t, i) => { if (t.volume < cur.volume || (t.volume === cur.volume && t.pidx <= cur.pidx)) curI = i; });
+  const { par, kids } = tocTree();
+  if (!R.folded) { R.folded = new Set(); if (R.toc.length > 40) R.toc.forEach((t, i) => { if (kids[i] && par[i] !== -1) R.folded.add(t.id); }); }
+  for (let a = curI; a !== -1; a = par[a]) if (a !== curI) R.folded.delete(R.toc[a].id);   // افتح طريق العنوان الحالي
+  const hidden = i => { for (let a = par[i]; a !== -1; a = par[a]) if (R.folded.has(R.toc[a].id)) return true; return false; };
+  const minLv = R.toc.reduce((m, t) => Math.min(m, t.level), 9);
   $('#toc').classList.toggle('tocedit', R.tocEdit);
-  $('#toc').innerHTML = R.toc.length ? R.toc.map(t => `<div class="tocit ${t.id === curId ? 'cur' : ''}" data-t="${t.id}" style="padding-right:${8 + Math.min(t.level, 7) * 11}px"><span style="flex:1">${esc(t.title)}</span><span class="k"><bdi>${R.book.volumes.length > 1 ? 'ج' + AR(t.volume) + '/' : ''}${AR(t.pidx + 1)}</bdi></span><span class="x"><button data-lv="-1" title="رفع المستوى">▲</button><button data-lv="1" title="خفض المستوى">▼</button><button data-del="1" title="حذف">✕</button></span></div>`).join('')
+  $('#toc').innerHTML = R.toc.length ? R.toc.map((t, i) => {
+    if (!R.tocEdit && hidden(i)) return '';
+    const d = Math.min(t.level - minLv, 6), kd = t.kind && t.kind !== 'عنوان' ? `<span class="kd k${Math.min(d, 3)}">${esc(t.kind)}</span>` : '';
+    return `<div class="tocit ${i === curI ? 'cur' : ''} ${d === 0 ? 'top' : ''} ${R.folded.has(t.id) ? 'closed' : ''}" data-t="${t.id}" style="padding-right:${6 + d * 14}px">${kids[i] ? `<span class="tw" data-fold="${t.id}" title="طيّ / فتح">${ic('chev')}</span>` : '<span class="tw"></span>'}${kd}<span class="tt">${esc(t.title)}</span><span class="k"><bdi>${R.book.volumes.length > 1 ? 'ج' + AR(t.volume) + '/' : ''}${AR(t.pidx + 1)}</bdi></span><span class="x"><button data-lv="-1" title="رفع المستوى">▲</button><button data-lv="1" title="خفض المستوى">▼</button><button data-del="1" title="حذف">✕</button></span></div>`;
+  }).join('')
     : `<div class="muted small" style="padding:12px;line-height:1.8">لم يُكتشف فهرس لهذا الكتاب.<br>لإضافة عنوان: افتح التحرير واكتب <span class="kbd">## </span> في بداية سطر العنوان.</div>`;
+  $('#bTocFold').textContent = R.folded.size ? 'فتح الكل' : 'طيّ الكل';
   const c = $('#toc .cur'); if (c) c.scrollIntoView({ block: 'nearest' });
 }
+$('#bTocFold').onclick = () => { if (!R.book) return; const { par, kids } = tocTree(); if (R.folded.size) R.folded.clear(); else R.toc.forEach((t, i) => { if (kids[i]) R.folded.add(t.id); }); renderToc(); };
 $('#toc').onclick = async e => {
+  const fo = e.target.closest('[data-fold]'); if (fo) { const id = +fo.dataset.fold; R.folded.has(id) ? R.folded.delete(id) : R.folded.add(id); renderToc(); return; }
   const it = e.target.closest('.tocit'); if (!it) return;
   const t = R.toc.find(x => x.id === +it.dataset.t);
   const lv = e.target.closest('[data-lv]'), del = e.target.closest('[data-del]');
@@ -458,7 +663,7 @@ $('#rVol').onchange = () => goPage(+$('#rVol').value, 0);
 async function goPage(volume, pidx, pageObj) {
   if (R.edit && !(await confirmLeaveEdit())) return;
   const p = pageObj || await call('page', R.book.id, volume, pidx);
-  if (!p) { $('#ptextPane').innerHTML = '<div class="empty"><div class="big">⏳</div>لم تُعالج صفحات هذا الكتاب بعد</div>'; return; }
+  if (!p) { $('#ptextPane').innerHTML = '<div class="empty"><div class="big"></div>لم تُعالج صفحات هذا الكتاب بعد</div>'; return; }
   R.page = p; R.edit = false; $('#bEdit').classList.remove('on');
   $('#rVol').value = String(p.volume);
   $('#rPage').value = AR(p.printed || p.pidx + 1);
@@ -470,7 +675,8 @@ async function goPage(volume, pidx, pageObj) {
   if (isDocx && R.split) { R.split = false; $('#rwrap').classList.remove('split'); $('#bSplit').classList.remove('on'); }
   $('#rStatus').innerHTML = `<span class="badge ${m[1]}">${m[0]}${p.conf ? ' • ثقة ' + AR(Math.round(p.conf * 100)) + '%' : ''}</span> ${p.reviewed ? '<span class="badge ok">✓ مراجَعة</span>' : ''} ${p.needs_ocr ? `<span class="badge err">${esc(p.reason || 'تحتاج OCR')}</span>` : ''}`;
   $('#bReviewed').classList.toggle('on', !!p.reviewed);
-  renderPage(); renderToc();
+  renderPage(); renderToc(); renderMarks(); rememberPosition();
+  $('#bMark').classList.toggle('on', !!curMark());
   if (R.split) loadImage();
 }
 function hlRegex(terms) {
@@ -511,10 +717,10 @@ function renderPage() {
   const rx = R.terms && R.terms.mode !== 'root' ? hlRegex(R.terms.words) : null;
   if (R.edit) {
     const fnText = (p.footnotes || []).map(f => `(${f.n ?? ''}) ${f.text}`).join('\n');
-    P.innerHTML = `<div class="editor" style="max-width:900px;margin:0 auto"><div class="row" style="margin-top:0"><b>✏️ تحرير الصفحة</b><span class="muted small">اكتب <span class="kbd">## </span> في بداية السطر لجعله عنواناً • <span class="kbd">Ctrl+S</span> حفظ • <span class="kbd">Ctrl+Enter</span> حفظ ومراجعة والانتقال للتالية</span></div>
+    P.innerHTML = `<div class="editor" style="max-width:900px;margin:0 auto"><div class="row" style="margin-top:0"><b>تحرير الصفحة</b><span class="muted small">اكتب <span class="kbd">## </span> في بداية السطر لجعله عنواناً • <span class="kbd">Ctrl+S</span> حفظ • <span class="kbd">Ctrl+Enter</span> حفظ ومراجعة والانتقال للتالية</span></div>
       <textarea id="eText" dir="rtl" spellcheck="false">${esc(p.text || '')}</textarea>
       <div class="row"><b>الهوامش</b><span class="muted small">كل هامش في سطر يبدأ برقمه مثل (١)</span></div><textarea id="eFn" class="fnta" dir="rtl" spellcheck="false">${esc(fnText)}</textarea>
-      <div class="row"><label class="muted">رقم الصفحة المطبوع</label><input type="number" id="ePrinted" value="${p.printed || ''}" style="width:90px"><span class="grow"></span><button class="btn pri" id="eSave">💾 حفظ</button><button class="btn pri" id="eSaveRev">✅ حفظ وتمت المراجعة ←</button><button class="btn" id="eCancel">إلغاء</button></div></div>`;
+      <div class="row"><label class="muted">رقم الصفحة المطبوع</label><input type="number" id="ePrinted" value="${p.printed || ''}" style="width:90px"><span class="grow"></span><button class="btn pri" id="eSave">حفظ</button><button class="btn pri" id="eSaveRev">حفظ وتمت المراجعة ←</button><button class="btn" id="eCancel">إلغاء</button></div></div>`;
     $('#eSave').onclick = () => saveEdit(false); $('#eSaveRev').onclick = () => saveEdit(true); $('#eCancel').onclick = () => { R.edit = false; $('#bEdit').classList.remove('on'); renderPage(); };
     $('#eText').focus();
     return;
@@ -523,9 +729,10 @@ function renderPage() {
   const lvOf = t => { const h = R.toc.find(x => x.volume === p.volume && x.pidx === p.pidx && x.title.trim() === t.trim()); const lv = h ? h.level : 3; return lv <= 1 ? 1 : lv <= 2 ? 2 : lv <= 3 ? 3 : lv <= 5 ? 4 : 5; };
   const body = lines.map(l => l.startsWith('## ') ? `<h3 class="l${lvOf(l.slice(3))}">${fmtLine(l.slice(3), rx)}</h3>` : `<p>${fmtLine(l, rx)}</p>`).join('') || '<p class="muted">— صفحة فارغة —</p>';
   const fns = (p.footnotes || []).map(f => `<div class="fn" data-fnn="${esc(f.n ?? '')}"><b>(${AR(f.n ?? '')})</b> ${rx ? esc(f.text).replace(rx, '<mark>$1</mark>') : esc(f.text)}</div>`).join('');
-  P.innerHTML = `${p.path && p.path.length ? `<div class="crumb">📑 ${p.path.map(esc).join(' ‹ ')}</div>` : ''}
-    <div class="cite"><span class="badge acc">📌 ${esc(p.cite)}</span><button class="btn sm" id="cpCite">نسخ التوثيق</button><button class="btn sm" id="cpText">نسخ النص مع التوثيق</button></div>
-    <div class="ptext" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic','Traditional Arabic',serif;font-size:${SET.reader_size || 22}px;line-height:${SET.reader_lh || 2}">${body}</div>${fns ? `<div class="fns" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic',serif;font-size:${Math.round((SET.reader_size || 22) * 0.78)}px">${fns}</div>` : ''}`;
+  P.innerHTML = `<div class="sheet">${curMark() ? '<div class="ribbon" title="علامة مرجعية"></div>' : ''}${p.path && p.path.length ? `<div class="crumb">${p.path.map(esc).join(' ‹ ')}</div>` : ''}
+    <div class="cite"><span class="badge acc">${esc(p.cite)}</span><button class="btn sm" id="cpCite">نسخ التوثيق</button><button class="btn sm" id="cpText">نسخ النص مع التوثيق</button></div>
+    <div class="ptext" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic','Traditional Arabic',serif;font-size:${SET.reader_size || 22}px;line-height:${SET.reader_lh || 2}">${body}</div>${fns ? `<div class="fns" style="font-family:'${esc(SET.reader_font || 'Noto Naskh Arabic')}','Noto Naskh Arabic',serif;font-size:${Math.round((SET.reader_size || 22) * 0.78)}px">${fns}</div>` : ''}</div>`;
+  applyHighlights();
   applyReaderTheme();
   $('#cpCite').onclick = () => copy(p.cite);
   $('#cpText').onclick = () => copy((window.getSelection().toString() || (p.text || '').replace(/^## /gm, '')).trim() + '\n[' + p.cite + ']');
@@ -582,14 +789,14 @@ $('#rPage').onkeydown = async e => {
 };
 $('#bEdit').onclick = () => { if (!R.page) return; R.edit = !R.edit; $('#bEdit').classList.toggle('on', R.edit); renderPage(); };
 $('#bReviewed').onclick = async () => { if (!R.page) return; const v = !R.page.reviewed; await call('set_reviewed', R.page.id, v); R.page.reviewed = v ? 1 : 0; $('#bReviewed').classList.toggle('on', v); goPage(R.page.volume, R.page.pidx); toast(v ? 'عُلّمت الصفحة كمراجَعة ✓' : 'أُلغيت علامة المراجعة'); };
-$('#bNextUnrev').onclick = async () => { if (!R.page) return; const p = await call('next_unreviewed', R.book.id, R.page.volume, R.page.pidx); if (p) goPage(p.volume, p.pidx, p); else toast('كل صفحات الكتاب مراجَعة 🎉'); };
+$('#bNextUnrev').onclick = async () => { if (!R.page) return; const p = await call('next_unreviewed', R.book.id, R.page.volume, R.page.pidx); if (p) goPage(p.volume, p.pidx, p); else toast('كل صفحات الكتاب مراجَعة '); };
 $('#bSplit').onclick = () => { R.split = !R.split; $('#rwrap').classList.toggle('split', R.split); $('#bSplit').classList.toggle('on', R.split); if (R.split) loadImage(); };
 async function loadImage() { if (!R.page) return; $('#pimg').style.opacity = .4; try { $('#pimg').src = await call('page_image', R.page.id, 130); } catch (e) { $('#pimg').removeAttribute('src'); } $('#pimg').style.opacity = 1; $('#pimg').style.transform = `scale(${R.zoom})`; }
 $('#zIn').onclick = () => { R.zoom = Math.min(3, R.zoom + .2); $('#pimg').style.transform = `scale(${R.zoom})`; };
 $('#zOut').onclick = () => { R.zoom = Math.max(.4, R.zoom - .2); $('#pimg').style.transform = `scale(${R.zoom})`; };
 $('#bOcr').onclick = () => {
   if (!R.page) return;
-  modal(`<h2>🔠 إعادة التعرف الضوئي لهذه الصفحة</h2><p class="muted">سيُستبدل نص الصفحة الحالي بنتيجة OCR.</p><div class="mfoot">${INFO.gpu ? '<button class="btn pri" data-eng="gpu">⚡ كرت الشاشة (Surya)</button>' : ''}<button class="btn ${INFO.gpu ? '' : 'pri'}" data-eng="tesseract">Tesseract</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
+  modal(`<h2>إعادة التعرف الضوئي لهذه الصفحة</h2><p class="muted">سيُستبدل نص الصفحة الحالي بنتيجة OCR.</p><div class="mfoot">${INFO.gpu ? '<button class="btn pri" data-eng="gpu">⚡ كرت الشاشة (Surya)</button>' : ''}<button class="btn ${INFO.gpu ? '' : 'pri'}" data-eng="tesseract">Tesseract</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
   $$('[data-eng]').forEach(b => b.onclick = async () => { closeModal(); toast('جارٍ التعرف على الصفحة…', 60000); const p = await call('ocr_page', R.page.id, b.dataset.eng); toast('تم ✓'); goPage(p.volume, p.pidx, p); });
 };
 $('#bFind').onclick = () => { if (!R.book) return; show('vSearch'); setTimeout(() => { $('#sBook').value = String(R.book.id); $('#sQ').focus(); }, 300); };
@@ -604,7 +811,79 @@ document.addEventListener('keydown', e => {
   if (e.key === 'PageUp' || e.key === 'ArrowRight') { e.preventDefault(); nextPage(-1); }
   if (e.key.toLowerCase() === 'e') { e.preventDefault(); $('#bEdit').click(); }
   if (e.key.toLowerCase() === 'r') { e.preventDefault(); $('#bReviewed').click(); }
+  if (e.key.toLowerCase() === 'f' || e.key === 'ب') { e.preventDefault(); $('#bFocus').click(); }
+  if (e.key === 'Escape' && $('#app').classList.contains('focus')) { e.preventDefault(); setFocus(false); }
+  if (e.key.toLowerCase() === 'b' || e.key === 'لا') { e.preventDefault(); $('#bMark').click(); }
+  if (e.key.toLowerCase() === 'h' || e.key === 'ا') { e.preventDefault(); $('#bHl').click(); }
 });
+
+/* ---------------- العلامات المرجعية والتظليل ---------------- */
+function bookMarks(create) { const k = String(R.book && R.book.id); SET.marks = SET.marks || {}; if (create && !SET.marks[k]) SET.marks[k] = { bm: [], hl: [] }; return SET.marks[k] || { bm: [], hl: [] }; }
+const curMark = () => R.page && bookMarks().bm.find(m => m.v === R.page.volume && m.p === R.page.pidx);
+const saveMarks = () => call('set_settings', { marks: SET.marks }).catch(() => { });
+function pageLabel(v, p) { return (R.book.volumes.length > 1 ? 'ج' + AR(v) + ' ' : '') + 'ص ' + AR(p + 1); }
+function renderMarks() {
+  if (!R.book) { $('#marks').innerHTML = ''; return; }
+  const M = bookMarks();
+  const items = [...M.bm.map(m => ({ ...m, kind: 'bm' })), ...M.hl.map((h, i) => ({ v: h.v, p: h.p, label: h.text, kind: 'hl', i }))].sort((a, b) => a.v - b.v || a.p - b.p);
+  $('#marks').innerHTML = items.length ? `<div class="tochead" style="padding:8px 4px 4px"><span>العلامات والتظليل</span></div>` + items.map(m => `<div class="mk" data-v="${m.v}" data-p="${m.p}">${m.kind === 'bm' ? `<span class="bmi">${ic('bookmark')}</span>` : '<span class="sw"></span>'}<span class="x" title="${esc(m.label)}">${pageLabel(m.v, m.p)} — ${esc(m.label)}</span><button data-rm="${m.kind}" data-i="${m.i ?? ''}" title="إزالة" aria-label="إزالة">${ic('x')}</button></div>`).join('') : '';
+}
+$('#marks').onclick = e => {
+  const rm = e.target.closest('[data-rm]'), row = e.target.closest('.mk'); if (!row) return;
+  const v = +row.dataset.v, p = +row.dataset.p, M = bookMarks(true);
+  if (rm) { if (rm.dataset.rm === 'bm') M.bm = M.bm.filter(m => !(m.v === v && m.p === p)); else M.hl.splice(+rm.dataset.i, 1); saveMarks(); renderMarks(); if (R.page.volume === v && R.page.pidx === p) { renderPage(); $('#bMark').classList.toggle('on', !!curMark()); } return; }
+  goPage(v, p);
+};
+$('#bMark').onclick = () => {
+  if (!R.page) return;
+  const M = bookMarks(true), p = R.page, on = curMark();
+  if (on) M.bm = M.bm.filter(m => m !== on);
+  else M.bm.push({ v: p.volume, p: p.pidx, label: (p.path && p.path.length ? p.path[p.path.length - 1] : (p.text || '').replace(/^## /gm, '').trim().slice(0, 40)) || 'علامة' });
+  saveMarks(); renderMarks(); if (!R.edit) renderPage(); $('#bMark').classList.toggle('on', !on);
+  toast(on ? 'أُزيلت العلامة' : 'أُضيفت علامة مرجعية على هذه الصفحة');
+};
+$('#bHl').onclick = () => {
+  if (!R.page || R.edit) return;
+  const sel = window.getSelection(), txt = sel.toString().trim();
+  if (!txt || !sel.anchorNode || !$('#ptextPane .ptext') || !$('#ptextPane .ptext').contains(sel.anchorNode)) return toast('حدّد جزءاً من النص أولاً ثم اضغط «تظليل»');
+  const M = bookMarks(true);
+  txt.split(/\n+/).map(t => t.trim()).filter(t => t.length > 1).forEach(t => M.hl.push({ v: R.page.volume, p: R.page.pidx, text: t }));
+  sel.removeAllRanges(); saveMarks(); renderPage(); renderMarks();
+};
+function applyHighlights() {
+  const root = $('#ptextPane .ptext'); if (!root || !R.book) return;
+  for (const h of bookMarks().hl.filter(h => h.v === R.page.volume && h.p === R.page.pidx)) {
+    for (const blk of root.querySelectorAll('p,h3')) {
+      const at = blk.textContent.indexOf(h.text); if (at < 0) continue;
+      const rg = document.createRange(), w = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT); let pos = 0, n, ok = 0;
+      while ((n = w.nextNode())) {
+        const L = n.nodeValue.length;
+        if (!(ok & 1) && at < pos + L) { rg.setStart(n, at - pos); ok |= 1; }
+        if ((ok & 1) && at + h.text.length <= pos + L) { rg.setEnd(n, at + h.text.length - pos); ok |= 2; break; }
+        pos += L;
+      }
+      if (ok === 3) { const m = document.createElement('mark'); m.className = 'uh'; m.appendChild(rg.extractContents()); rg.insertNode(m); }
+      break;
+    }
+  }
+}
+
+/* ---------------- الحاشية المنبثقة ---------------- */
+$('#ptextPane').addEventListener('mouseover', e => {
+  const a = e.target.closest('.fnref'), pop = $('#fnpop');
+  if (!a) { pop.style.display = 'none'; return; }
+  const n = String(a.dataset.fn).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const f = (R.page.footnotes || []).find(x => String(x.n) === n); if (!f) return;
+  pop.innerHTML = `<b>الحاشية ${AR(n)}</b>${esc(f.text)}`; pop.style.display = 'block';
+  const r = a.getBoundingClientRect(), W = pop.offsetWidth, H = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.left + r.width / 2 - W / 2)) + 'px';
+  pop.style.top = (r.bottom + 8 + H > innerHeight ? r.top - H - 8 : r.bottom + 8) + 'px';
+});
+$('#ptextPane').addEventListener('scroll', () => { $('#fnpop').style.display = 'none'; });
+
+/* ---------------- وضع التركيز ---------------- */
+function setFocus(on) { $('#app').classList.toggle('focus', on); $('#bFocus').classList.toggle('on', on); if (on) toast('وضع التركيز — اضغط F أو Esc للخروج', 2200); }
+$('#bFocus').onclick = () => setFocus(!$('#app').classList.contains('focus'));
 
 /* ---------------- البحث ---------------- */
 let S = { mode: 'all', scope: 'both', offset: 0, last: null };
@@ -631,10 +910,10 @@ async function doSearch(keepOffset) {
   const r = await call('search', p); S.last = { params: p, res: r };
   if (r.error) { $('#sInfo').textContent = ''; $('#sRes').innerHTML = `<div class="empty">تعذر البحث: ${esc(r.error)}</div>`; return; }
   $('#sInfo').textContent = `${AR(r.total)} نتيجة • ${AR(r.ms)} ملي ثانية`;
-  if (!r.total) { $('#sRes').innerHTML = `<div class="empty"><div class="big">🤷</div>لا توجد نتائج${S.mode !== 'root' ? '<br><span class="small">جرّب البحث بالجذر أو «أي كلمة»</span>' : ''}</div>`; return; }
+  if (!r.total) { $('#sRes').innerHTML = `<div class="empty"><div class="big"></div>لا توجد نتائج${S.mode !== 'root' ? '<br><span class="small">جرّب البحث بالجذر أو «أي كلمة»</span>' : ''}</div>`; return; }
   const hl = s => esc(s).replace(/⁣\[\[(.*?)\]\]⁣/g, '<mark>$1</mark>');
-  $('#sRes').innerHTML = r.results.map((x, i) => `<div class="res" data-i="${i}"><div class="h"><b>${esc(x.title)}</b><span class="muted">${esc(x.author || '')}</span><span class="badge acc">${esc(x.cite.split('، ').slice(-2).join('، '))}</span>${x.in_notes ? '<span class="badge warn">في الهامش</span>' : ''}${x.reviewed ? '<span class="badge ok">مراجَعة</span>' : ''}<span class="grow"></span><button class="btn sm" data-cp="${i}" title="نسخ التوثيق">📌</button></div>
-    ${x.path && x.path.length ? `<div class="p">📑 ${x.path.map(esc).join(' ‹ ')}</div>` : ''}<div class="s">${hl(x.snippet)}</div></div>`).join('') +
+  $('#sRes').innerHTML = r.results.map((x, i) => `<div class="res" data-i="${i}"><div class="h"><b>${esc(x.title)}</b><span class="muted">${esc(x.author || '')}</span><span class="badge acc">${esc(x.cite.split('، ').slice(-2).join('، '))}</span>${x.in_notes ? '<span class="badge warn">في الهامش</span>' : ''}${x.reviewed ? '<span class="badge ok">مراجَعة</span>' : ''}<span class="grow"></span><button class="btn sm" data-cp="${i}" title="نسخ التوثيق" aria-label="نسخ التوثيق">${ic('pin')}</button></div>
+    ${x.path && x.path.length ? `<div class="p">${x.path.map(esc).join(' ‹ ')}</div>` : ''}<div class="s">${hl(x.snippet)}</div></div>`).join('') +
     `<div class="pager">${S.offset > 0 ? '<button class="btn sm" id="sPrev">السابق</button>' : ''}<span class="muted small">${AR(S.offset + 1)}–${AR(Math.min(S.offset + 50, r.total))} من ${AR(r.total)}</span>${S.offset + 50 < r.total ? '<button class="btn sm" id="sNext">التالي</button>' : ''}</div>`;
   $('#sRes').scrollTop = 0;
   if ($('#sPrev')) $('#sPrev').onclick = () => { S.offset -= 50; doSearch(true); };
@@ -655,7 +934,7 @@ $$('[data-sx]').forEach(b => b.onclick = async () => { const p = sParams(); if (
 /* ---------------- التصدير ---------------- */
 async function exportDialog(id) {
   const b = await call('book', id);
-  modal(`<h2>📤 تصدير «${esc(b.title)}»</h2>
+  modal(`<h2>تصدير «${esc(b.title)}»</h2>
   <div class="row"><label>الصيغة</label><div class="chips" id="xKind"><span class="chip on" data-k="docx">Word</span><span class="chip" data-k="pdf">PDF</span><span class="chip" data-k="txt">TXT</span><span class="chip" data-k="json">JSON</span></div></div>
   ${b.volumes.length > 1 ? `<div class="row"><label>الأجزاء</label><div class="chips" id="xVols">${b.volumes.map(v => `<label class="check"><input type="checkbox" value="${v.volume}" checked> ج${AR(v.volume)}</label>`).join('')}</div></div>` : ''}
   <label class="check"><input type="checkbox" id="xFn" checked> تضمين الهوامش</label>
@@ -663,7 +942,7 @@ async function exportDialog(id) {
   <label class="check"><input type="checkbox" id="xToc" checked> فهرس الموضوعات (Word)</label>
   <label class="check"><input type="checkbox" id="xTash"> حذف التشكيل (PDF)</label>
   <div class="row"><label>حجم الخط</label><input type="number" id="xSize" value="${SET.export_size || 16}" style="width:70px"><label>الخط</label><select id="xFont">${['Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman', 'Tahoma'].map(f => `<option ${f === (SET.export_font) ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
-  <div class="mfoot"><button class="btn pri" id="xGo">📤 تصدير</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
+  <div class="mfoot"><button class="btn pri" id="xGo">تصدير</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
   let kind = 'docx';
   $('#xKind').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; kind = c.dataset.k; $$('#xKind .chip').forEach(x => x.classList.toggle('on', x === c)); };
   $('#xGo').onclick = async () => {
@@ -682,7 +961,7 @@ async function renderSettings() {
   SET = await call('get_settings'); const i = await call('info'); INFO = i;
   const sel = (k, opts) => `<select data-s="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(SET[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   $('#setwrap').innerHTML = `
-  <div class="box"><h3>🔠 التعرف الضوئي (OCR)</h3>
+  <div class="box"><h3>التعرف الضوئي (OCR)</h3>
     <div class="row"><label>المحرك</label>${sel('ocr_engine', [['auto', 'تلقائي (كرت الشاشة إن وُجد)'], ['gpu', 'كرت الشاشة — Surya'], ['tesseract', 'Tesseract — المعالج']])}</div>
     <div class="row"><label>حالة المحركات</label><span class="badge ${i.tesseract ? 'ok' : 'err'}">Tesseract: ${i.tesseract ? 'متوفر ✓' : 'غير موجود'}</span><span class="badge ${i.gpu ? 'ok' : 'warn'}">كرت الشاشة: ${i.gpu ? 'مثبّت ✓' : 'غير مثبّت'}</span></div>
     ${i.gpu ? '' : `<div class="muted small" style="line-height:1.8;margin-bottom:6px">لتفعيل التعرف بكرت الشاشة (أدق وأسرع للكتب المصوّرة) ثبّت حزمة <b>MaktabaOCR_GPU_Setup</b> من GitHub. بدونها يعمل Tesseract على المعالج.</div>`}
@@ -690,16 +969,16 @@ async function renderSettings() {
     <div class="row"><label>اللغة (Tesseract)</label>${sel('ocr_lang', [['ara', 'العربية'], ['ara+eng', 'العربية + الإنجليزية']])}</div>
     <div class="row"><label>صفحات OCR بالتوازي</label><input type="number" data-s="ocr_threads" value="${SET.ocr_threads}" min="1" max="32" style="width:80px"><span class="muted small">جهازك فيه ${AR(i.cpu)} مسار معالجة</span></div>
     <label class="check"><input type="checkbox" data-s="deskew" ${SET.deskew ? 'checked' : ''}> تصحيح ميلان الصفحات الممسوحة</label></div>
-  <div class="box"><h3>📥 الاستيراد والفهرسة</h3>
+  <div class="box"><h3>الاستيراد والفهرسة</h3>
     <div class="row"><label>ملفات تُعالج بالتوازي</label><input type="number" data-s="workers" value="${SET.workers}" min="1" max="16" style="width:80px"></div>
     <label class="check"><input type="checkbox" data-s="use_outline" ${SET.use_outline ? 'checked' : ''}> استخدام فهرس ملف PDF (الإشارات المرجعية) إن وُجد بدل الاكتشاف التلقائي</label></div>
-  <div class="box"><h3>📖 القراءة والتصدير</h3>
+  <div class="box"><h3>القراءة والتصدير</h3>
     <div class="row"><label>خط القراءة</label>${sel('reader_font', ['Noto Naskh Arabic', 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Arial', 'Tahoma', 'Segoe UI'].map(f => [f, f]))}<input type="number" data-s="reader_size" value="${SET.reader_size}" min="12" max="40" style="width:70px"></div>
     <div class="row"><label>خط التصدير الافتراضي</label>${sel('export_font', ['Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', 'Sakkal Majalla', 'Arial', 'Times New Roman'].map(f => [f, f]))}<input type="number" data-s="export_size" value="${SET.export_size}" min="8" max="30" style="width:70px"></div></div>
-  <div class="box"><h3>💾 البيانات</h3>
+  <div class="box"><h3>البيانات</h3>
     <div class="row"><label>مكان قاعدة البيانات</label><span class="small" style="direction:ltr">${esc(i.data_dir)}</span></div>
     <div class="row"><label>الإحصائيات</label><span>${AR(i.stats.books)} كتاب • ${AR(i.stats.pages)} صفحة • OCR ${AR(i.stats.ocr)} • مراجَعة ${AR(i.stats.rev)}</span></div>
-    <div class="row"><button class="btn" id="bBackup">💾 نسخة احتياطية من المكتبة</button></div>
+    <div class="row"><button class="btn" id="bBackup">نسخة احتياطية من المكتبة</button></div>
     <p class="muted small">ملفات PDF الأصلية لا تُنسخ إلى البرنامج؛ يُحفظ مكانها فقط. إذا نقلتها، حدد مكانها الجديد من تفاصيل الكتاب، أو استوردها من جديد فيتعرف عليها البرنامج دون تكرار.</p></div>
   <div class="box"><h3>⌨️ اختصارات القراءة</h3><div class="small" style="line-height:2.1"><span class="kbd">PageDown / ←</span> التالية • <span class="kbd">PageUp / →</span> السابقة • <span class="kbd">E</span> تحرير • <span class="kbd">R</span> تمت المراجعة • <span class="kbd">Ctrl+S</span> حفظ • <span class="kbd">Ctrl+Enter</span> حفظ ومراجعة والتالية</div></div>
   <p class="muted small" style="text-align:center">مكتبة الباحث — الإصدار ${esc(i.version)}</p>`;

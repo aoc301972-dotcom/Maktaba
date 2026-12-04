@@ -2,7 +2,7 @@
 [Setup]
 AppId={{5E2C7A1B-3F4D-4B8E-9C2A-7D6E1F0A9B31}
 AppName=مكتبة الباحث
-AppVersion=1.4.1
+AppVersion=1.5.0
 AppPublisher=Maktaba
 DefaultDirName={autopf}\Maktaba
 DefaultGroupName=مكتبة الباحث
