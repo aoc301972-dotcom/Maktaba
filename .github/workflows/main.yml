@@ -43,6 +43,15 @@ jobs:
           }
           Get-ChildItem fonts
           if ((Get-Item fonts\NotoNaskhArabic-Regular.ttf).Length -lt 50000) { Write-Error "Font download failed"; exit 1 }
+      - name: Download IBM Plex Sans Arabic (interface font)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $base = "https://github.com/google/fonts/raw/main/ofl/ibmplexsansarabic"
+          foreach ($w in "Regular","Medium","SemiBold") {
+            Invoke-WebRequest "$base/IBMPlexSansArabic-$w.ttf" -OutFile "fonts\IBMPlexSansArabic-$w.ttf"
+          }
+          Get-ChildItem fonts
       - name: Build exe
         run: >
           pyinstaller --noconfirm --clean --windowed --name Maktaba
