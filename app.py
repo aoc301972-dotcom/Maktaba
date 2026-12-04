@@ -15,7 +15,7 @@ import time
 import traceback
 
 APP_NAME = "مكتبة الباحث"
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 
 
 def resource_path(name):
@@ -505,6 +505,16 @@ def selftest(out_path):
         f.write("\n".join(lines))
 
 
+
+def free_port():
+    """منفذ محلي فارغ لهذا البرنامج وحده — حتى لا يعرض برنامج آخر مفتوح واجهته داخل نافذتنا."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
 def main():
     if "--selftest" in sys.argv:
         selftest(sys.argv[sys.argv.index("--selftest") + 1])
@@ -521,7 +531,7 @@ def main():
         webview.settings["ALLOW_DOWNLOADS"] = True
     except Exception:
         pass
-    webview.start(gui="edgechromium", private_mode=False, storage_path=os.path.join(data_dir(), "webview"))
+    webview.start(gui="edgechromium", private_mode=False, http_port=free_port(), storage_path=os.path.join(data_dir(), "webview"))
 
 
 if __name__ == "__main__":
